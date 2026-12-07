@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import * as z from "zod";
@@ -31,7 +32,9 @@ export const Route = createFileRoute("/auth/signin")({
 });
 
 function RouteComponent() {
-  const { invalidate, navigate } = useRouter();
+  const router = useRouter();
+  const [authError, setAuthError] = useState<string | null>(null);
+
   const form = useForm({
     defaultValues: {
       email: "",
@@ -41,11 +44,17 @@ function RouteComponent() {
       onSubmit: formSchema,
     },
     onSubmit: async ({ value: { email, password } }) => {
-      // const result = await signIn.email({ email, password });
-      // console.log("result", result);
-      await invalidate();
-      console.log("form submitted", { email });
-      // await navigate({ to: "/" });
+      setAuthError(null);
+
+      console.log("Signing in user", { email });
+      // const { error } = await signIn.email({ email, password });
+
+      // if (error) {
+      //   setAuthError(error.message ?? "An unknown error occurred.");
+      //   return;
+      // }
+      await router.invalidate();
+      await router.navigate({ to: "/" });
       form.reset();
     },
   });
@@ -79,7 +88,10 @@ function RouteComponent() {
                       name={field.name}
                       value={field.state.value}
                       onBlur={field.handleBlur}
-                      onChange={(e) => field.handleChange(e.target.value)}
+                      onChange={(e) => {
+                        setAuthError("");
+                        field.handleChange(e.target.value);
+                      }}
                       aria-invalid={isInvalid}
                       placeholder="Enter your email here."
                       autoComplete="off"
@@ -104,7 +116,10 @@ function RouteComponent() {
                       type="password"
                       value={field.state.value}
                       onBlur={field.handleBlur}
-                      onChange={(e) => field.handleChange(e.target.value)}
+                      onChange={(e) => {
+                        setAuthError("");
+                        field.handleChange(e.target.value);
+                      }}
                       aria-invalid={isInvalid}
                       placeholder="Enter your password here."
                       autoComplete="off"
@@ -117,6 +132,9 @@ function RouteComponent() {
               }}
             </form.Field>
           </FieldGroup>
+          {authError && (
+            <FieldError className="mt-4" errors={[{ message: authError }]} />
+          )}
         </form>
       </CardContent>
       <CardFooter>
