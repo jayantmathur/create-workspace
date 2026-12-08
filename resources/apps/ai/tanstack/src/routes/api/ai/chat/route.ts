@@ -17,7 +17,7 @@ import { skillsMiddleware } from "#/agents/skills/provider";
 import { toolsSelector } from "#/agents/tools/provider";
 import { subAgentSelector } from "#/agents/subagents/provider";
 
-import type { SelectableModel, ReasoningEffort } from "#/agents/types";
+import type { SelectableModel, ReasoningEffort } from "#/lib/ai/types";
 
 const persistence = memoryPersistence();
 

@@ -7,7 +7,7 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "#/components/ui/combobox";
-import { REASONING_EFFORTS, type ReasoningEffort } from "#/agents/types";
+import { REASONING_EFFORTS, type ReasoningEffort } from "#/lib/ai/types";
 import { InputGroupAddon } from "#/components/ui/input-group";
 import { actions } from "#/components/ai/stream-provider";
 

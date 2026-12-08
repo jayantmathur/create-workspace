@@ -1,4 +1,4 @@
-import type { Thread } from "#/agents/types";
+import type { Thread } from "#/lib/ai/types";
 
 const STORAGE_KEY = import.meta.env.VITE_AI_THREADS_KEY || "ai:threads";
 

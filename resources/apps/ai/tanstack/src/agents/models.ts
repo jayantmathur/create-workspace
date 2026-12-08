@@ -1,4 +1,4 @@
-import type { SelectableModel } from "#/agents/types";
+import type { SelectableModel } from "#/lib/ai/types";
 
 export const LIST_OF_MODELS: SelectableModel[] = [
   // {

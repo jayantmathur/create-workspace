@@ -12,8 +12,8 @@ import {
   deleteThread,
   readThreads,
   updateThread as threadUpdate,
-} from "#/agents/threads";
-import type { SelectableModel, Thread, ReasoningEffort } from "#/agents/types";
+} from "#/lib/ai/threads";
+import type { SelectableModel, Thread, ReasoningEffort } from "#/lib/ai/types";
 
 type ChatProviderProps = {
   children: React.ReactNode;

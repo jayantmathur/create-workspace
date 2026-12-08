@@ -8,7 +8,7 @@ import {
   ComboboxList,
 } from "#/components/ui/combobox";
 import { LIST_OF_MODELS } from "#/agents/models";
-import type { SelectableModel } from "#/agents/types";
+import type { SelectableModel } from "#/lib/ai/types";
 import { InputGroupAddon } from "#/components/ui/input-group";
 import {
   Item,
