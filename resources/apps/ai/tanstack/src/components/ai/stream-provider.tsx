@@ -7,12 +7,12 @@ import {
 import { createStore } from "@tanstack/react-store";
 import { DEFAULT_MODEL } from "#/agents/models";
 import {
-  clearThreads,
   createThread,
   deleteThread,
   readThreads,
   updateThread as threadUpdate,
-} from "#/lib/ai/threads";
+} from "#/lib/ai/threads"; // or from "#/lib/ai/threads.server" if you want to use server functions for database operations
+
 import type { SelectableModel, Thread, ReasoningEffort } from "#/lib/ai/types";
 
 type ChatProviderProps = {
@@ -136,16 +136,6 @@ export const actions = {
     });
 
     return true;
-  },
-
-  clearAllThreads() {
-    clearThreads();
-
-    store.setState((prev) => ({
-      ...prev,
-      threads: readThreads(),
-      current: createThread(),
-    }));
   },
 
   refresh() {
