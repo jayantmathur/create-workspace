@@ -2,21 +2,9 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { eq, sql } from "drizzle-orm";
 
-import { auth } from "./auth";
+import { auth, getUser } from "./auth";
 import { db } from "#/db";
 import { counter } from "#/db/schema/counter";
-
-async function getUser() {
-  const session = await auth.api.getSession({
-    headers: getRequest().headers,
-  });
-
-  if (!session) {
-    throw new Error("Unauthorized");
-  }
-
-  return session.user;
-}
 
 export const getCounter = createServerFn({
   method: "GET",
