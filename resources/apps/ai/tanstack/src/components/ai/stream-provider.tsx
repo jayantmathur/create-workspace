@@ -34,7 +34,7 @@ export function ChatProvider({
     threadId,
     connection: fetchServerSentEvents("/api/ai/chat"),
     forwardedProps: { model, reasoning },
-    persistence: true,
+    persistence: true, // to keep the chat in memory and persist in the database (via the persistence adapter)
     // persistence: sessionStoragePersistence(), // to keep the chat in browser (tab) session storage ONLY
   });
 
@@ -94,6 +94,7 @@ export const actions = {
       current: thread,
     }));
 
+    setTimeout(() => this.refresh(), 0);
     return thread;
   },
 
@@ -135,6 +136,7 @@ export const actions = {
       };
     });
 
+    setTimeout(() => this.refresh(), 0);
     return true;
   },
 
@@ -153,6 +155,7 @@ export const actions = {
       // Preserve the current store state if reading fails.
     }
   },
+
   updateAI({
     model,
     reasoning,

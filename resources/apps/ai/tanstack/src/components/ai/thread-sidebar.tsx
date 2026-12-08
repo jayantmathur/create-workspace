@@ -86,10 +86,7 @@ export function ThreadSidebar({ className, ...props }: ThreadSidebarProps) {
                       <DropdownMenuItem
                         aria-label="Delete conversation"
                         variant="destructive"
-                        onPointerDown={() => {
-                          deleteThread(id);
-                          refresh();
-                        }}
+                        onPointerDown={() => deleteThread(id)}
                       >
                         <Trash2 /> Delete
                       </DropdownMenuItem>
@@ -103,12 +100,7 @@ export function ThreadSidebar({ className, ...props }: ThreadSidebarProps) {
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenuButton asChild>
-          <Button
-            onPointerDown={() => {
-              createThread();
-              refresh();
-            }}
-          >
+          <Button onPointerDown={() => createThread()}>
             <Plus />
             New chat
           </Button>
