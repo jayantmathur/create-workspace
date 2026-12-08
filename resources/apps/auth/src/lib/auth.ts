@@ -1,13 +1,13 @@
-import { betterAuth } from 'better-auth'
-import { drizzleAdapter } from 'better-auth/adapters/drizzle'
-import { username } from 'better-auth/plugins'
-import { tanstackStartCookies } from 'better-auth/tanstack-start'
-import { db } from '#/db/drizzle' // your drizzle instance
-import * as schema from '#/db/schema/auth'
+import { betterAuth } from "better-auth";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { username } from "better-auth/plugins";
+import { tanstackStartCookies } from "better-auth/tanstack-start";
+import { db } from "#/db"; // your drizzle instance
+import * as schema from "#/db/schema/auth";
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
-    provider: 'pg', // or "mysql", "sqlite"
+    provider: "pg", // or "mysql", "sqlite"
     schema: schema,
   }),
   emailAndPassword: {
@@ -20,4 +20,4 @@ export const auth = betterAuth({
   //       clientSecret: process.env.GITHUB_CLIENT_SECRET as string,
   //     },
   //   },
-})
+});

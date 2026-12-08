@@ -1,9 +1,5 @@
 import { createContext, useContext } from "react";
-import {
-  useChat,
-  fetchServerSentEvents,
-  sessionStoragePersistence,
-} from "@tanstack/ai-react";
+import { useChat, fetchServerSentEvents } from "@tanstack/ai-react";
 import { createStore } from "@tanstack/react-store";
 import { DEFAULT_MODEL } from "#/agents/models";
 import {
@@ -34,7 +30,7 @@ export function ChatProvider({
     threadId,
     connection: fetchServerSentEvents("/api/ai/chat"),
     forwardedProps: { model, reasoning },
-    persistence: sessionStoragePersistence(),
+    persistence: true,
   });
 
   return <ChatContext.Provider value={chat}>{children}</ChatContext.Provider>;

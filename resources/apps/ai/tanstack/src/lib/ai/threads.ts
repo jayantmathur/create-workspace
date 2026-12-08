@@ -65,7 +65,7 @@ export function createThread(title = "New chat"): Thread {
 
 /*
 
-Sample usage"
+Sample usage
 
 const deleted = deleteThread(thread.id);
 

@@ -8,18 +8,16 @@ import {
 } from "@tanstack/ai";
 import { createOpenaiChatCompletions } from "@tanstack/ai-openai";
 import { typesafeDecider } from "@tanstack/ai-typesafe";
-import { memoryPersistence, withPersistence } from "@tanstack/ai-persistence";
+import { withPersistence } from "@tanstack/ai-persistence";
+import { persistence } from "#/lib/ai/persistence";
 
 import SYSTEM_PROMPT from "#/agents/prompts/system.md?raw";
 import { DEFAULT_MODEL } from "#/agents/models";
-
 import { skillsMiddleware } from "#/agents/skills/provider";
 import { toolsSelector } from "#/agents/tools/provider";
 import { subAgentSelector } from "#/agents/subagents/provider";
 
 import type { SelectableModel, ReasoningEffort } from "#/lib/ai/types";
-
-const persistence = memoryPersistence();
 
 export const Route = createFileRoute("/api/ai/chat")({
   server: {

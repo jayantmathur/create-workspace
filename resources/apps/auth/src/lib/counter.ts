@@ -3,7 +3,7 @@ import { getRequest } from "@tanstack/react-start/server";
 import { eq, sql } from "drizzle-orm";
 
 import { auth } from "./auth";
-import { db } from "#/db/drizzle";
+import { db } from "#/db";
 import { counter } from "#/db/schema/counter";
 
 async function getUser() {
