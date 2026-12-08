@@ -8,19 +8,21 @@ import {
 } from "@tanstack/ai";
 import { createOpenaiChatCompletions } from "@tanstack/ai-openai";
 import { typesafeDecider } from "@tanstack/ai-typesafe";
-import { withPersistence } from "@tanstack/ai-persistence";
-import { persistence } from "#/lib/ai/persistence";
+import { withPersistence, reconstructChat } from "@tanstack/ai-persistence";
+
+import { persistence, ownsThread } from "#/lib/ai/persistence";
+import { getUser } from "#/lib/auth/server";
+import type { SelectableModel, ReasoningEffort } from "#/lib/ai/types";
+
 import SYSTEM_PROMPT from "#/agents/prompts/system.md?raw";
 import { DEFAULT_MODEL } from "#/agents/models";
 import { skillsMiddleware } from "#/agents/skills/provider";
 import { toolsSelector } from "#/agents/tools/provider";
 import { subAgentSelector } from "#/agents/subagents/provider";
 
-import type { SelectableModel, ReasoningEffort } from "#/lib/ai/types";
-
 export const Route = createFileRoute("/api/ai/chat")({
   server: {
-    handlers: { POST },
+    handlers: { GET, POST },
   },
 });
 
@@ -111,4 +113,20 @@ async function POST({ request }: { request: Request }) {
     },
   });
   return toServerSentEventsResponse(stream);
+}
+
+async function GET({ request }: { request: Request }) {
+  const user = await getUser();
+
+  if (!user) {
+    return new Response("Unauthorized", {
+      status: 401,
+    });
+  }
+
+  return reconstructChat(persistence, request, {
+    // Without this check, anyone who guesses a thread id can read the thread.
+    authorize: async ({ threadId }: { threadId: string }) =>
+      ownsThread(user.id, threadId),
+  });
 }

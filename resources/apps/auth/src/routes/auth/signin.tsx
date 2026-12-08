@@ -18,7 +18,7 @@ import {
   FieldLabel,
 } from "#/components/ui/field";
 import { Input } from "#/components/ui/input";
-import { signIn } from "#/lib/auth-client";
+import { signIn } from "#/lib/auth/client";
 
 const formSchema = z.object({
   email: z.email("Please enter a valid email address."),

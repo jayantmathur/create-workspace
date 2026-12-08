@@ -1,22 +1,46 @@
-import { pgTable, text, jsonb, timestamp } from "drizzle-orm/pg-core";
-import type { ModelMessage } from "@tanstack/ai";
+import {
+  pgTable,
+  text,
+  timestamp,
+  jsonb,
+  uuid,
+  index,
+} from "drizzle-orm/pg-core";
 
-export const threads = pgTable("threads", {
-  id: text("id").primaryKey(),
-  userId: text("user_id").notNull(),
-  title: text("title").notNull().default("New conversation"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at").defaultNow().notNull(),
-});
+import { user } from "./auth";
 
-export const threadMessages = pgTable("thread_messages", {
+// export const users = pgTable("users", {
+//   id: uuid("id").primaryKey().defaultRandom(),
+//   email: text("email").notNull().unique(),
+// });
+
+export const threads = pgTable(
+  "threads",
+  {
+    id: text("id").primaryKey(),
+
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+
+    title: text("title").notNull().default("New chat"),
+
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  },
+  (table) => ({
+    userIdx: index("threads_user_idx").on(table.userId),
+  }),
+);
+
+export const messages = pgTable("messages", {
   threadId: text("thread_id")
     .primaryKey()
-    .references(() => threads.id, {
-      onDelete: "cascade",
-    }),
+    .references(() => threads.id, { onDelete: "cascade" }),
 
-  messages: jsonb("messages").$type<ModelMessage[]>().notNull().default([]),
+  // Complete TanStack AI message transcript
+  data: jsonb("data").notNull(),
 
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });

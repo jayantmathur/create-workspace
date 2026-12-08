@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { Button } from "#/components/ui/button";
-import { useSession, signOut, signUp } from "#/lib/auth-client";
-import { getCounter, incrementCounter } from "#/lib/counter";
+import { useSession, signOut, signUp } from "#/lib/auth/client";
+import { getCounter, incrementCounter } from "#/lib/auth/counter";
 
 export const Route = createFileRoute("/(authed)/dashboard")({
   loader: () => getCounter(),

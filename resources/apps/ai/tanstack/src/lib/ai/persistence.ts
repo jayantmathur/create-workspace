@@ -1,45 +1,70 @@
-import {
-  memoryPersistence,
-  //   defineAIPersistence,
-  //   defineMessageStore,
-} from "@tanstack/ai-persistence";
+import { memoryPersistence } from "@tanstack/ai-persistence";
+
+export const persistence = memoryPersistence();
 
 /* 
 
 Custom adapter for persistence using Drizzle ORM and the database connection.
 
 
-import { eq } from "drizzle-orm";
-import { db } from "#/db";
-import { threadMessages } from "#/db/schema/chat";
+import {
+  defineAIPersistence,
+  defineMessageStore,
+} from '@tanstack/ai-persistence'
+
+import { and, eq } from 'drizzle-orm'
+import { db } from '#/db'
+import { messages } from '#/db/schema/chat'
 
 export const persistence = defineAIPersistence({
   stores: {
     messages: defineMessageStore({
-      // Load conversation
-      async loadThread(threadId) {
+      loadThread: async (threadId) => {
         const [result] = await db
-          .select({ messages: threadMessages.messages })
-          .from(threadMessages)
-          .where(eq(threadMessages.threadId, threadId));
+          .select()
+          .from(messages)
+          .where(eq(messages.threadId, threadId))
+          .limit(1)
 
-        return result?.messages ?? [];
+        return result?.data ?? []
       },
 
-      // Save entire conversation
-      async saveThread(threadId, messages) {
+      saveThread: async (threadId, transcript) => {
         await db
-          .update(threadMessages)
-          .set({
-            messages,
+          .insert(messages)
+          .values({
+            threadId,
+            data: transcript,
             updatedAt: new Date(),
           })
-          .where(eq(threadMessages.threadId, threadId));
+          .onConflictDoUpdate({
+            target: messages.threadId,
+            set: {
+              data: transcript,
+              updatedAt: new Date(),
+            },
+          })
       },
     }),
   },
-});
+})
+
+export async function ownsThread(
+  userId: string,
+  threadId: string,
+) {
+  const [thread] = await db
+    .select({ id: threads.id })
+    .from(threads)
+    .where(
+      and(
+        eq(threads.id, threadId),
+        eq(threads.userId, userId),
+      ),
+    )
+    .limit(1)
+
+  return !!thread
+}
 
 */
-
-export const persistence = memoryPersistence();

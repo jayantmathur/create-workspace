@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { eq, sql } from "drizzle-orm";
 
-import { auth, getUser } from "./auth";
+import { auth, getUser } from "./server";
 import { db } from "#/db";
 import { counter } from "#/db/schema/counter";
 
