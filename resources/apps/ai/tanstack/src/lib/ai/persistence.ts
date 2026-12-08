@@ -1,8 +1,14 @@
+import {
+  memoryPersistence,
+  //   defineAIPersistence,
+  //   defineMessageStore,
+} from "@tanstack/ai-persistence";
+
 /* 
 
 Custom adapter for persistence using Drizzle ORM and the database connection.
 
-import { defineAIPersistence, defineMessageStore } from "@tanstack/ai-persistence";
+
 import { eq } from "drizzle-orm";
 import { db } from "#/db";
 import { threadMessages } from "#/db/schema/chat";
@@ -36,4 +42,4 @@ export const persistence = defineAIPersistence({
 
 */
 
-export const persistence = sessionStoragePersistence();
+export const persistence = memoryPersistence();

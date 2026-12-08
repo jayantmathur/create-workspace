@@ -10,7 +10,6 @@ import { createOpenaiChatCompletions } from "@tanstack/ai-openai";
 import { typesafeDecider } from "@tanstack/ai-typesafe";
 import { withPersistence } from "@tanstack/ai-persistence";
 import { persistence } from "#/lib/ai/persistence";
-
 import SYSTEM_PROMPT from "#/agents/prompts/system.md?raw";
 import { DEFAULT_MODEL } from "#/agents/models";
 import { skillsMiddleware } from "#/agents/skills/provider";

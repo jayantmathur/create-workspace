@@ -3,13 +3,9 @@ import type { ModelMessage } from "@tanstack/ai";
 
 export const threads = pgTable("threads", {
   id: text("id").primaryKey(),
-
   userId: text("user_id").notNull(),
-
   title: text("title").notNull().default("New conversation"),
-
   createdAt: timestamp("created_at").defaultNow().notNull(),
-
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
