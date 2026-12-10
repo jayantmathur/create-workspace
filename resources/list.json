@@ -64,7 +64,22 @@
   },
   "db": {
     "type": "app",
-    "folder": "db",
+    "folder": "db/prisma",
+    "dependencies": ["@prisma/client@7", "@prisma/adapter-pg", "pg"],
+    "devDependencies": ["prisma@7"],
+    "postinstalls": ["bun prisma generate"],
+    "scripts": {
+      "db:generate": "bun prisma generate",
+      "db:migrate": "bun prisma migrate dev",
+      "db:studio": "bun prisma studio"
+    },
+    "extras": {
+      "dependencies": ["@prisma/adapter-mariadb", "mariadb"]
+    }
+  },
+  "db:drizzle": {
+    "type": "app",
+    "folder": "db/drizzle",
     "dependencies": [
       "@tanstack/react-query",
       "drizzle-orm",

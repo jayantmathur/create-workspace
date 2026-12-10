@@ -19,7 +19,7 @@ export const threads = pgTable(
   {
     id: text("id").primaryKey(),
 
-    userId: uuid("user_id")
+    userId: text("user_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
 
@@ -29,9 +29,7 @@ export const threads = pgTable(
 
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
   },
-  (table) => ({
-    userIdx: index("threads_user_idx").on(table.userId),
-  }),
+  (table) => [index("threads_user_idx").on(table.userId)],
 );
 
 export const messages = pgTable("messages", {

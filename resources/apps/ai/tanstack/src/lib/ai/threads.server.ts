@@ -31,7 +31,7 @@ export const readThreads = createServerFn({
 export const createThread = createServerFn({
   method: "POST",
 })
-  .inputValidator((data: { title?: string }) => data)
+  .validator((data: { title?: string }) => data)
   .handler(async ({ data }) => {
     const user = await getUser();
 
@@ -55,7 +55,7 @@ export const createThread = createServerFn({
 export const deleteThread = createServerFn({
   method: "POST",
 })
-  .inputValidator((data: { id: string }) => data)
+  .validator((data: { id: string }) => data)
   .handler(async ({ data }) => {
     const user = await getUser();
 
@@ -75,7 +75,7 @@ export const deleteThread = createServerFn({
 export const updateThread = createServerFn({
   method: "POST",
 })
-  .inputValidator((data: { id: string; title: string }) => data)
+  .validator((data: { id: string; title: string }) => data)
   .handler(async ({ data }) => {
     const user = await getUser();
 

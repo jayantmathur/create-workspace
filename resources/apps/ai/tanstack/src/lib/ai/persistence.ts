@@ -4,8 +4,9 @@ export const persistence = memoryPersistence();
 
 /* 
 
-Custom adapter for persistence using Drizzle ORM and the database connection.
-
+//
+// Custom adapter for persistence using Drizzle ORM and the database connection.
+//
 
 import {
   defineAIPersistence,
@@ -14,7 +15,7 @@ import {
 
 import { and, eq } from 'drizzle-orm'
 import { db } from '#/db'
-import { messages } from '#/db/schema/chat'
+import { messages, threads } from '#/db/schema/chat'
 
 export const persistence = defineAIPersistence({
   stores: {
