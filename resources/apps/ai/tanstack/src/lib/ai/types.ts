@@ -1,9 +1,9 @@
 type InferenceSource =
   | "openrouter"
-  | "ollama"
-  | "huggingface"
-  | "requesty"
-  | "groq"
+  // | "ollama"
+  // | "huggingface"
+  // | "requesty"
+  // | "groq"
   | "cloudflare"
   | "microsoft foundry";
 

@@ -154,6 +154,8 @@
       "@tanstack/ai",
       "@tanstack/ai-react",
       "@tanstack/ai-openai",
+      "@tanstack/ai-openrouter",
+      "@tanstack/ai-cloudflare",
       "@tanstack/ai-typesafe",
       "@tanstack/ai-skills",
       "@tanstack/ai-persistence",

@@ -94,7 +94,6 @@ export const actions = {
       current: thread,
     }));
 
-    setTimeout(() => this.refresh(), 0);
     return thread;
   },
 
@@ -136,7 +135,6 @@ export const actions = {
       };
     });
 
-    setTimeout(() => this.refresh(), 0);
     return true;
   },
 

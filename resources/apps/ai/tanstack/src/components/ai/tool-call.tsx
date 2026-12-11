@@ -1,10 +1,6 @@
-import type {
-  ChatInterrupt,
-  BoundInterrupts,
-  ToolCallPart,
-} from "@tanstack/ai-client";
+import type { ChatInterrupt, ToolCallPart } from "@tanstack/ai-client";
 import { TerminalIcon } from "lucide-react";
-import { TraceLine, TraceIcon, TraceTitle, Trace } from "#/components/ui/trace";
+import { TraceLine, TraceIcon, TraceTitle } from "#/components/ui/trace";
 import { Button } from "#/components/ui/button";
 import {
   Item,
@@ -14,6 +10,23 @@ import {
   ItemDescription,
   ItemActions,
 } from "#/components/ui/item";
+import { Badge } from "#/components/ui/badge";
+
+function parseArguments(value: unknown): Record<string, unknown> | null {
+  let parsed = value;
+
+  if (typeof value === "string") {
+    try {
+      parsed = JSON.parse(value);
+    } catch {
+      return null;
+    }
+  }
+
+  return typeof parsed === "object" && parsed !== null
+    ? (parsed as Record<string, unknown>)
+    : null;
+}
 
 export function ToolCall({
   toolcall,
@@ -24,6 +37,9 @@ export function ToolCall({
 }) {
   const { state, id, name, approval, input } = toolcall;
 
+  const args = parseArguments(toolcall.arguments);
+  const argumentName = typeof args?.["name"] === "string" ? args["name"] : null;
+
   if (!approval)
     return (
       <TraceLine status={state !== "complete" ? "running" : undefined}>
@@ -33,14 +49,11 @@ export function ToolCall({
         <TraceTitle>
           {state === "complete" ? "Ran" : "Running"} {name}
         </TraceTitle>
+        {argumentName && <Badge>{argumentName}</Badge>}
       </TraceLine>
     );
 
-  if (
-    state === "approval-requested" &&
-    interrupt &&
-    interrupt.kind === "generic"
-  ) {
+  if (state === "approval-requested" && interrupt && interrupt.canResolve) {
     return (
       <Item key={id} variant="outline" size="sm">
         <ItemMedia variant="icon">
@@ -98,30 +111,3 @@ export function ToolCall({
     </TraceLine>
   );
 }
-
-// export function ToolCalls({
-//   values = [],
-//   interrupts = [],
-// }: {
-//   values: ToolCallPart[];
-//   interrupts: BoundInterrupts;
-// }) {
-//   if (values.length === 0) return null;
-//   return (
-//     <>
-//       {values.map((toolcall, index) => {
-//         const interrupt = interrupts.find(
-//           ({ interruptId }) => interruptId === toolcall.id,
-//         );
-
-//         return (
-//           <ToolCall
-//             key={`${toolcall.id}-${index}`}
-//             toolcall={toolcall}
-//             interrupt={interrupt}
-//           />
-//         );
-//       })}
-//     </>
-//   );
-// }

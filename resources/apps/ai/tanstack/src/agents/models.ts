@@ -50,34 +50,34 @@ export const LIST_OF_MODELS: SelectableModel[] = [
       },
     ],
   },
-  {
-    metadata: {
-      chef: "SwissAI",
-      chefSlug: "swiss-ai",
-      name: "Apertus V1.5",
-    },
-    providers: [
-      {
-        id: "@cf/swiss-ai/apertus-v1.5-8b",
-        inference: "cloudflare",
-      },
-    ],
-  },
+  // {
+  //   metadata: {
+  //     chef: "SwissAI",
+  //     chefSlug: "swiss-ai",
+  //     name: "Apertus V1.5",
+  //   },
+  //   providers: [
+  //     {
+  //       id: "@cf/swiss-ai/apertus-v1.5-8b",
+  //       inference: "cloudflare",
+  //     },
+  //   ],
+  // },
   // {
   //   metadata: {
   //     chef: "DeepSeek",
   //     chefSlug: "deepseek",
-  //     name: "DeepSeek V4 Flash",
+  //     name: "DeepSeek V4.1 Flash",
   //   },
   //   providers: [
   //     {
-  //       id: "@cf/deepseek-ai/deepseek-v4-flash-0731",
+  //       id: "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
   //       inference: "cloudflare",
   //     },
-  //     {
-  //       id: "deepseek-ai/DeepSeek-V4-Flash:cheapest",
-  //       inference: "huggingface",
-  //     },
+  //     // {
+  //     //   id: "deepseek-ai/DeepSeek-V4-Flash:cheapest",
+  //     //   inference: "huggingface",
+  //     // },
   //   ],
   // },
   {
@@ -87,18 +87,18 @@ export const LIST_OF_MODELS: SelectableModel[] = [
         id: "@cf/google/gemma-4-26b-a4b-it",
         inference: "cloudflare",
       },
-      {
-        id: "gemma-4-31b-it",
-        inference: "requesty",
-      },
-      {
-        id: "gemma4",
-        inference: "ollama",
-      },
-      {
-        id: "google/gemma-4-31b-it:cheapest",
-        inference: "huggingface",
-      },
+      // {
+      //   id: "gemma-4-31b-it",
+      //   inference: "requesty",
+      // },
+      // {
+      //   id: "gemma4",
+      //   inference: "ollama",
+      // },
+      // {
+      //   id: "google/gemma-4-31b-it:cheapest",
+      //   inference: "huggingface",
+      // },
     ],
   },
   {
@@ -108,10 +108,10 @@ export const LIST_OF_MODELS: SelectableModel[] = [
         id: "@cf/ibm-granite/granite-4.0-h-micro",
         inference: "cloudflare",
       },
-      {
-        id: "ibm-granite/granite-4.2-30b:cheapest",
-        inference: "huggingface",
-      },
+      // {
+      //   id: "ibm-granite/granite-4.2-30b:cheapest",
+      //   inference: "huggingface",
+      // },
     ],
   },
   {
@@ -125,43 +125,47 @@ export const LIST_OF_MODELS: SelectableModel[] = [
         id: "inclusionai/ling-3.0-flash:free",
         inference: "openrouter",
       },
-      {
-        id: "ling-3.1-flash",
-        inference: "requesty",
-      },
+      // {
+      //   id: "ling-3.1-flash",
+      //   inference: "requesty",
+      // },
     ],
   },
-  // {
-  //   metadata: { chef: "Meta", chefSlug: "meta", name: "Muse Glimmer" },
-  //   providers: [
-  //     {
-  //       id: "muse-glimmer-30b",
-  //       inference: "requesty",
-  //     },
-  //   ],
-  // },
   {
-    metadata: { chef: "Mistral", chefSlug: "mistral", name: "Leanstral" },
+    metadata: { chef: "Meta", chefSlug: "meta", name: "Llama 3.3" },
     providers: [
       {
-        id: "leanstral-1-5",
-        inference: "requesty",
+        id: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        inference: "cloudflare",
       },
     ],
   },
   {
     metadata: {
-      chef: "NVIDIA",
-      chefSlug: "nvidia",
-      name: "Nemotron 3.5 Lightning",
+      chef: "Mistral",
+      chefSlug: "mistral",
+      name: "Mistral Small 3.1",
     },
     providers: [
       {
-        id: "nemotron-3.5-lightning-30b-a3b",
-        inference: "requesty",
+        id: "@cf/mistralai/mistral-small-3.1-24b-instruct",
+        inference: "cloudflare",
       },
     ],
   },
+  // {
+  //   metadata: {
+  //     chef: "NVIDIA",
+  //     chefSlug: "nvidia",
+  //     name: "Nemotron 3.5 Lightning",
+  //   },
+  //   providers: [
+  //     {
+  //       id: "nemotron-3.5-lightning-30b-a3b",
+  //       inference: "requesty",
+  //     },
+  //   ],
+  // },
   {
     metadata: {
       chef: "OpenAI",
@@ -174,18 +178,14 @@ export const LIST_OF_MODELS: SelectableModel[] = [
         id: "@cf/openai/gpt-oss-120b",
         inference: "cloudflare",
       },
-      {
-        id: "openai/gpt-oss-120b",
-        inference: "groq",
-      },
-      {
-        id: "gpt-oss:120b",
-        inference: "ollama",
-      },
-      {
-        id: "openai/gpt-oss-120b:cheapest",
-        inference: "huggingface",
-      },
+      // {
+      //   id: "gpt-oss:120b",
+      //   inference: "ollama",
+      // },
+      // {
+      //   id: "openai/gpt-oss-120b:cheapest",
+      //   inference: "huggingface",
+      // },
     ],
   },
   // {
@@ -204,10 +204,10 @@ export const LIST_OF_MODELS: SelectableModel[] = [
         id: "@cf/qwen/qwen3.8-27b",
         inference: "cloudflare",
       },
-      {
-        id: "Qwen/Qwen3-32B:cheapest",
-        inference: "huggingface",
-      },
+      // {
+      //   id: "Qwen/Qwen3-32B:cheapest",
+      //   inference: "huggingface",
+      // },
     ],
   },
 ];
