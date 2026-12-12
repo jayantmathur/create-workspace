@@ -66,11 +66,13 @@
     "type": "app",
     "folder": "db/prisma",
     "dependencies": ["@prisma/client@7", "@prisma/adapter-pg", "pg"],
+    "postinstalls": [
+      "bun prisma init --datasource-provider postgresql --no-skills --with-model"
+    ],
     "devDependencies": ["prisma@7"],
-    "postinstalls": ["bun prisma generate"],
     "scripts": {
-      "db:generate": "bun prisma generate",
-      "db:migrate": "bun prisma migrate dev",
+      "create-db": "bunx create-db",
+      "db:push": "bun prisma push",
       "db:studio": "bun prisma studio"
     },
     "extras": {
