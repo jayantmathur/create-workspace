@@ -67,7 +67,7 @@
     "folder": "db/prisma",
     "dependencies": ["@prisma/client@7", "@prisma/adapter-pg", "pg"],
     "postinstalls": [
-      "bun prisma init --datasource-provider postgresql --no-skills --with-model"
+      "bun prisma init --datasource-provider postgresql --no-skills"
     ],
     "devDependencies": ["prisma@7"],
     "scripts": {
