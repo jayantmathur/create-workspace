@@ -1,15 +1,13 @@
 import { betterAuth } from "better-auth";
-import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { prismaAdapter } from "better-auth/adapters/prisma";
 import { username } from "better-auth/plugins";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 import { getRequest } from "@tanstack/react-start/server";
-import { db } from "#/db";
-import * as schema from "#/db/schema/auth";
+import { pg as prisma } from "#/db";
 
 export const auth = betterAuth({
-  database: drizzleAdapter(db, {
-    provider: "pg", // or "mysql", "sqlite"
-    schema: schema,
+  database: prismaAdapter(prisma, {
+    provider: "postgresql",
   }),
   emailAndPassword: {
     enabled: true,
@@ -21,6 +19,9 @@ export const auth = betterAuth({
   //       clientSecret: process.env.GITHUB_CLIENT_SECRET as string,
   //     },
   //   },
+  advanced: {
+    database: { joins: true },
+  },
 });
 
 export async function getUser() {
