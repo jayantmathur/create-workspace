@@ -71,8 +71,8 @@
     ],
     "devDependencies": ["prisma@7"],
     "scripts": {
-      "create-db": "bunx create-db",
-      "db:push": "bun prisma push",
+      "predb:push": "bun prisma format && bun prisma validate && bun prisma generate",
+      "db:push": "bun prisma db push",
       "db:studio": "bun prisma studio"
     },
     "extras": {
