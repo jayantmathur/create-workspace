@@ -1,13 +1,13 @@
 // Docs on query methods for prisma@7: https://www.prisma.io/docs/orm/v7/prisma-client/queries/crud
 
 import { createServerFn } from "@tanstack/react-start";
-import { prismaPG as prisma } from "#/db";
+import { pg } from "#/db";
 
 /*
 
 Example use
 
-* import { getTeams } from '#/lib/db/serverfns';
+* import { getUser, getTeams } from '#/lib/db/serverfns';
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -20,18 +20,19 @@ export const Route = createFileRoute("/")({
 
 function Home() {
 *  const teams  = Route.useLoaderData(); 
+*  const user = await getUser("sample_id")
   ...
 }
 
 */
 
 export const getTeams = createServerFn({ method: "GET" }).handler(async () => {
-  return prisma.team.findMany();
+  return pg.team.findMany();
 });
 
 export const getUser = createServerFn({ method: "POST" }).handler(
   async (id: { id: string }) => {
-    return prisma.user.findUnique({
+    return pg.user.findUnique({
       where: { id: id },
     });
   },

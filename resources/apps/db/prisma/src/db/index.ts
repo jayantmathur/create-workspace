@@ -1,3 +1,3 @@
-import { prismaPG } from "./pg";
+import { prisma as pg } from "./pg";
 
-export { prismaPG };
+export { pg };
