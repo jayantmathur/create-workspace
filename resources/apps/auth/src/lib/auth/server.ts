@@ -1,8 +1,9 @@
+import { createServerFn } from "@tanstack/react-start";
+import { getRequestHeaders } from "@tanstack/react-start/server";
+import { redirect } from "@tanstack/react-router";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
-import { username } from "better-auth/plugins";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
-import { getRequest } from "@tanstack/react-start/server";
 import { pg as prisma } from "#/db";
 
 export const auth = betterAuth({
@@ -12,7 +13,7 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
-  plugins: [username(), tanstackStartCookies()], // make sure tanstackStartCookies() is the last plugin in the array],
+  plugins: [tanstackStartCookies()], // make sure tanstackStartCookies() is the last plugin in the array],
   //   socialProviders: {
   //     github: {
   //       clientId: process.env.GITHUB_CLIENT_ID as string,
@@ -24,14 +25,13 @@ export const auth = betterAuth({
   },
 });
 
-export async function getUser() {
-  const session = await auth.api.getSession({
-    headers: getRequest().headers,
-  });
+export const checkAuth = createServerFn({ method: "GET" }).handler(async () => {
+  const headers = getRequestHeaders();
+  const session = await auth.api.getSession({ headers });
 
   if (!session) {
-    throw new Error("Unauthorized");
+    throw redirect({ to: "/auth/signin" });
   }
 
-  return session.user;
-}
+  return session;
+});

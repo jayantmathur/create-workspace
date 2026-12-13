@@ -1,24 +1,18 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getRequest } from "@tanstack/react-start/server";
-import { eq, sql } from "drizzle-orm";
-
-import { auth, getUser } from "./server";
-import { db } from "#/db";
-import { counter } from "#/db/schema/counter";
+import { checkAuth } from "./server";
+import { pg as prisma } from "#/db";
 
 export const getCounter = createServerFn({
   method: "GET",
 }).handler(async () => {
-  const session = await auth.api.getSession({
-    headers: getRequest().headers,
-  });
+  const session = await checkAuth();
 
-  if (!session) return 0;
+  const { user } = session;
 
-  const [result] = await db
+  const [result] = await prisma
     .select()
     .from(counter)
-    .where(eq(counter.userId, session.user.id));
+    .where(eq(counter.userId, user.id));
 
   return result?.value ?? 0;
 });
@@ -26,7 +20,7 @@ export const getCounter = createServerFn({
 export const incrementCounter = createServerFn({
   method: "POST",
 }).handler(async () => {
-  const user = await getUser();
+  const user = await checkAuth();
 
   const [result] = await db
     .insert(counter)

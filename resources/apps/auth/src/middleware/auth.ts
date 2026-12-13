@@ -14,14 +14,3 @@ export const authMiddleware = createMiddleware().server(async ({ next }) => {
 
   return await next();
 });
-
-export const checkAuth = createServerFn().handler(async () => {
-  const headers = getRequestHeaders();
-  const session = await auth.api.getSession({ headers });
-
-  if (!session) {
-    throw redirect({ to: "/auth/signin" });
-  }
-
-  return session;
-});

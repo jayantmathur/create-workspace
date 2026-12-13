@@ -31,7 +31,7 @@ export const getTeams = createServerFn({ method: "GET" }).handler(async () => {
 });
 
 export const getUser = createServerFn({ method: "POST" }).handler(
-  async (id: { id: string }) => {
+  async (id: string) => {
     return prisma.user.findUnique({
       where: { id: id },
     });
