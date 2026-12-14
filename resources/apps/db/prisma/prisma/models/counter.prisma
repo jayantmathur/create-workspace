@@ -1,0 +1,7 @@
+// Reference doc for schema: https://www.prisma.io/docs/orm/v7/prisma-schema/data-model/models
+
+model Counter {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  value Int    @default(0)
+}

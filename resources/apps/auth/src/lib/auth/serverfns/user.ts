@@ -1,7 +1,7 @@
 // Docs on query methods for prisma@7: https://www.prisma.io/docs/orm/v7/prisma-client/queries/crud
 
 import { createServerFn } from "@tanstack/react-start";
-import { pg as prisma } from "#/db";
+import { prisma } from "#/lib/db/prisma";
 
 /*
 
@@ -26,14 +26,16 @@ function Home() {
 
 */
 
-export const getTeams = createServerFn({ method: "GET" }).handler(async () => {
-  return prisma.team.findMany();
-});
-
-export const getUser = createServerFn({ method: "POST" }).handler(
-  async (id: string) => {
-    return prisma.user.findUnique({
-      where: { id: id },
-    });
+export const getAllUsers = createServerFn({ method: "GET" }).handler(
+  async () => {
+    return prisma.user.findMany();
   },
 );
+
+export const getUser = createServerFn({ method: "POST" })
+  .validator((id: string) => id)
+  .handler(async ({ data: id }) => {
+    return prisma.user.findUnique({
+      where: { id },
+    });
+  });

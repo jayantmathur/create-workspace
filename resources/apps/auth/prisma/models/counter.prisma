@@ -1,5 +1,0 @@
-model Counter {
-  value  Int    @default(0)
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-  userId String @id
-}
