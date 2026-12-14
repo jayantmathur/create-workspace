@@ -3,7 +3,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { prisma } from "#/lib/db/prisma";
-import { CounterModel } from "#/generated/prisma/models";
+import type { CounterModel } from "#/generated/prisma/models";
 
 /*
 

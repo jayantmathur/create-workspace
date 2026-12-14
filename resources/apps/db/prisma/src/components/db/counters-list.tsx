@@ -4,13 +4,13 @@ import { Button } from "#/components/ui/button";
 const SAMPLE_COUNTER_NAME = "clicker";
 
 export function CountersList() {
-  const { data: counters, update: incrementCounter } = useCounterMutations();
+  const { data: counters, increment: incrementCounter } = useCounterMutations();
 
   return (
     <section>
       <h2 className="text-2xl font-semibold w-96">Counters</h2>
       <ul className="py-4">
-        {counters.map((counter) => {
+        {counters?.map((counter) => {
           const { id, name, value } = counter;
           return (
             <li key={`counter-${id}:${name}`}>
@@ -19,10 +19,7 @@ export function CountersList() {
           );
         })}
       </ul>
-      <Button
-        className="mt-4"
-        onPointerUp={() => incrementCounter(SAMPLE_COUNTER_NAME)}
-      >
+      <Button onPointerDown={() => incrementCounter(SAMPLE_COUNTER_NAME)}>
         Increment Counter ({SAMPLE_COUNTER_NAME})
       </Button>
     </section>
