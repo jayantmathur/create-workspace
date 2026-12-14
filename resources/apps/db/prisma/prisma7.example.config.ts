@@ -3,7 +3,8 @@
 import { config as loadEnv } from "dotenv";
 import { defineConfig } from "prisma/config";
 
-loadEnv({ path: ".env.local", override: true });
+loadEnv();
+loadEnv({ path: ".env.local" });
 
 export default defineConfig({
   schema: "prisma/", // allows using models in a /models folder instead from just one schema.prisma file
