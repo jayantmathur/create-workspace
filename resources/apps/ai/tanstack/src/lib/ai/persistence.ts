@@ -12,40 +12,32 @@ import {
   defineAIPersistence,
   defineMessageStore,
 } from '@tanstack/ai-persistence'
-
-import { and, eq } from 'drizzle-orm'
-import { db } from '#/db'
-import { messages, threads } from '#/db/schema/chat'
+import { prisma } from "#/lib/db/prisma";
+import type { Thread } from "#/generated/prisma/client";
 
 export const persistence = defineAIPersistence({
   stores: {
     messages: defineMessageStore({
       loadThread: async (threadId) => {
-        const [result] = await db
-          .select()
-          .from(messages)
-          .where(eq(messages.threadId, threadId))
-          .limit(1)
+        const { messages } = await prisma.thread.findUnique({
+          where: { id: threadId },
+          select: { messages: true }
+        });
 
-        return result?.data ?? []
+        return messages ?? []
       },
 
-      saveThread: async (threadId, transcript) => {
-        await db
-          .insert(messages)
-          .values({
-            threadId,
-            data: transcript,
-            updatedAt: new Date(),
-          })
-          .onConflictDoUpdate({
-            target: messages.threadId,
-            set: {
-              data: transcript,
-              updatedAt: new Date(),
-            },
-          })
-      },
+      saveThread: async (threadId, transcript) => await prisma.thread.upsert({
+          where: { id: threadId },
+          create: {
+            id: crypto.randomUUID(),
+            title: "New Thread",
+            messages: transcript
+          },
+          update: {
+            messages: transcript,
+          },
+        })),
     }),
   },
 })
@@ -54,16 +46,9 @@ export async function ownsThread(
   userId: string,
   threadId: string,
 ) {
-  const [thread] = await db
-    .select({ id: threads.id })
-    .from(threads)
-    .where(
-      and(
-        eq(threads.id, threadId),
-        eq(threads.userId, userId),
-      ),
-    )
-    .limit(1)
+  const user = await prisma.thread.findFirst({
+    where: { AND: { id: threadId, userId: userId} },
+  });
 
   return !!thread
 }

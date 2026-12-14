@@ -19,7 +19,7 @@ import {
   persistence,
   //  ownsThread
 } from "#/lib/ai/persistence";
-// import { getUser } from "#/lib/auth/server";
+// import { checkAuth } from "#/lib/auth/server";
 import type { SelectableModel, ReasoningEffort } from "#/lib/ai/types";
 
 import SYSTEM_PROMPT from "#/agents/prompts/system.md?raw";
@@ -135,9 +135,9 @@ async function POST({ request }: { request: Request }) {
 }
 
 async function GET({ request }: { request: Request }) {
-  // const user = await getUser();
+  // const session = await checkAuth();
 
-  // if (!user) {
+  // if (!session.user) {
   //   return new Response("Unauthorized", {
   //     status: 401,
   //   });
