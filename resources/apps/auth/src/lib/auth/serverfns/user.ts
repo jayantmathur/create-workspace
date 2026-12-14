@@ -7,20 +7,20 @@ import { prisma } from "#/lib/db/prisma";
 
 Example use
 
-* import { getUser, getTeams } from '#/lib/db/serverfns';
+* import { getUser, getAllUsers } from '#/lib/auth/serverfns/user';
 
 export const Route = createFileRoute("/")({
   component: Home,
 *  loader: () => {
-*    return getTeams();
+*    return getAllUsers();
 *  },
   ...
 });
 
 
 function Home() {
-*  const teams  = Route.useLoaderData(); 
-*  const user = await getUser("sample_id")
+*  const users = Route.useLoaderData(); 
+*  const specificUser = await getUser("sample_id")
   ...
 }
 

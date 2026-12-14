@@ -3,6 +3,29 @@
 import { createServerFn } from "@tanstack/react-start";
 import { prisma } from "#/lib/db/prisma";
 
+/*
+
+Example use
+
+* import { getAllCounters, incrementCounter } from '#/lib/db/serverfns/counter';
+
+export const Route = createFileRoute("/")({
+  component: Home,
+*  loader: () => {
+*    return getAllCounters();
+*  },
+  ...
+});
+
+
+function Home() {
+*  const counters = Route.useLoaderData(); 
+*  const updatedCounter = await incrementCounter("sample_name")
+  ...
+}
+
+*/
+
 export const getAllCounters = createServerFn({
   method: "GET",
 }).handler(async () => {
