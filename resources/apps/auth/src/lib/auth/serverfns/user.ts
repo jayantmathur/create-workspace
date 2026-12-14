@@ -1,41 +1,117 @@
-// Docs on query methods for prisma@7: https://www.prisma.io/docs/orm/v7/prisma-client/queries/crud
-
-import { createServerFn } from "@tanstack/react-start";
-import { prisma } from "#/lib/db/prisma";
-
 /*
+
+Reference doc for CRUD: https://www.prisma.io/docs/orm/v7/prisma-client/queries/crud#get-record-by-id-or-unique-field
 
 Example use
 
-* import { getUser, getAllUsers } from '#/lib/auth/serverfns/user';
+* import { useMutations as useUserMutations } from "#/lib/db/serverfns/user";
+import { Button } from "#/components/ui/button";
 
-export const Route = createFileRoute("/")({
-  component: Home,
-*  loader: () => {
-*    return getAllUsers();
-*  },
-  ...
-});
+export function Component() {
+*  const { data: users, update: updateUser } = useUserMutations();
 
+  return (
+    <>
+      {!users ? (
+        ...
+      ) : (
+        <>
+          {users.map((user) => {
+            ...
+          })}
+        </>
+      )}
 
-function Home() {
-*  const users = Route.useLoaderData(); 
-*  const specificUser = await getUser("sample_id")
-  ...
+*     <Button onPointerDown={() => updateUser(SAMPLE_USER_ID)}>
+        Update User ({SAMPLE_USER_NAME})
+      </Button>
+    </>
+  );
 }
 
 */
 
-export const getAllUsers = createServerFn({ method: "GET" }).handler(
-  async () => {
-    return prisma.user.findMany();
-  },
-);
+import { createServerFn } from "@tanstack/react-start";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { prisma } from "#/lib/db/prisma";
+import type { User } from "#/generated/prisma/client";
 
-export const getUser = createServerFn({ method: "POST" })
+export const getAllUsers = createServerFn({
+  method: "GET",
+}).handler(async () => await prisma.user.findMany());
+
+export const getUser = createServerFn({
+  method: "GET",
+})
   .validator((id: string) => id)
-  .handler(async ({ data: id }) => {
-    return prisma.user.findUnique({
-      where: { id },
-    });
+  .handler(
+    async ({ data: id }) =>
+      await prisma.user.findUnique({
+        where: { id },
+      }),
+  );
+
+const createUser = createServerFn({
+  method: "POST",
+})
+  .validator((data: { name?: string; email: string }) => data)
+  .handler(
+    async ({ data: { name, email } }) =>
+      await prisma.user.create({
+        data: { name: name, email: email },
+      }),
+  );
+
+const updateUser = createServerFn({
+  method: "POST",
+})
+  .validator((data: {id:string, payload:}) => data)
+  .handler(
+    async ({ data: id }) =>
+      await prisma.user.update({
+        where: { id },
+        data: { value: { increment: 1 } },
+      }),
+  );
+
+const deleteUser = createServerFn({
+  method: "POST",
+})
+  .validator((id: string) => id)
+  .handler(
+    async ({ data: id }) =>
+      await prisma.user.delete({
+        where: { id },
+      }),
+  );
+
+export const useMutations = () => {
+  const { data, refetch } = useQuery<User[]>({
+    queryKey: ["counters"],
+    queryFn: () => getAllUsers(),
+    refetchInterval: 5000,
   });
+
+  const { mutate: insert } = useMutation({
+    mutationFn: ({ name, email }: { name?: string; email: string }) =>
+      createUser({ data: { name: name ?? "New User", email } }),
+    onSuccess: () => refetch(),
+  });
+
+  const { mutate: update } = useMutation({
+    mutationFn: (id: string) => updateUser({ data: id }),
+    onSuccess: () => refetch(),
+  });
+
+  const { mutate: remove } = useMutation({
+    mutationFn: (id: string) => deleteUser({ data: id }),
+    onSuccess: () => refetch(),
+  });
+
+  return {
+    data,
+    insert,
+    update,
+    remove,
+  };
+};

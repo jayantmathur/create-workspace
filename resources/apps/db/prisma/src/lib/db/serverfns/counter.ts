@@ -1,50 +1,40 @@
-// Reference doc for CRUD: https://www.prisma.io/docs/orm/v7/prisma-client/queries/crud#get-record-by-id-or-unique-field
+/*
+
+Reference doc for CRUD: https://www.prisma.io/docs/orm/v7/prisma-client/queries/crud#get-record-by-id-or-unique-field
+
+Example use
+
+* import { useMutations as useCounterMutations } from "#/lib/db/serverfns/counter";
+import { Button } from "#/components/ui/button";
+
+export function Component() {
+*  const { data: counters, update: incrementCounter } = useCounterMutations();
+
+  return (
+    <>
+      {!counters ? (
+        ...
+      ) : (
+        <>
+          {counters.map((counter) => {
+            ...
+          })}
+        </>
+      )}
+
+*     <Button onPointerDown={() => incrementCounter(SAMPLE_COUNTER_NAME)}>
+        Increment Counter ({SAMPLE_COUNTER_NAME})
+      </Button>
+    </>
+  );
+}
+
+*/
 
 import { createServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { prisma } from "#/lib/db/prisma";
-import type { CounterModel } from "#/generated/prisma/models";
-
-/*
-
-Example use
-
-import { createFileRoute } from "@tanstack/react-router";
-* import { useMutations } from "#/lib/db/serverfns/counter";
-
-export const Route = createFileRoute("/")({
-  component: Home,
-*  loader: async () => {
-*    return { counters: await getAllCounters() };
-*  },
-});
-
-function Home() {
-*  const { counters: fetchedCounters } = Route.useLoaderData();
-
-*  const { data: counters } = useQuery({
-*    queryKey: ["counters"],
-*    queryFn: () => getAllCounters(),
-*    initialData: fetchedCounters,
-*    refetchInterval: 5000,
-*  });
-
-*  const queryClient = useQueryClient();
-
-  const handleIncrement = async (name: string) => {
-*    const incrementer = useMutation({
-*      mutationFn: (name: string) => incrementCounter({ data: name }),
-*      onSuccess: () =>
-*        queryClient.invalidateQueries({ queryKey: ["counters"] }),
-    });
-
-*    const updatedCounter = incrementer.mutate(name);
-    console.log("Updated Counter", updatedCounter);
-  };
-}
-
-
-*/
+import type { Counter } from "#/generated/prisma/client";
 
 export const getAllCounters = createServerFn({
   method: "GET",
@@ -96,18 +86,18 @@ const deleteCounter = createServerFn({
   );
 
 export const useMutations = () => {
-  const { data, refetch } = useQuery<CounterModel[]>({
+  const { data, refetch } = useQuery<Counter[]>({
     queryKey: ["counters"],
     queryFn: () => getAllCounters(),
     refetchInterval: 5000,
   });
 
-  const { mutate: add } = useMutation({
+  const { mutate: insert } = useMutation({
     mutationFn: (name: string) => createCounter({ data: name }),
     onSuccess: () => refetch(),
   });
 
-  const { mutate: increment } = useMutation({
+  const { mutate: update } = useMutation({
     mutationFn: (name: string) => incrementCounter({ data: name }),
     onSuccess: () => refetch(),
   });
@@ -119,8 +109,8 @@ export const useMutations = () => {
 
   return {
     data,
-    add,
-    increment,
+    insert,
+    update,
     remove,
   };
 };
