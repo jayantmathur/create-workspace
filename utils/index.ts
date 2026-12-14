@@ -2,35 +2,35 @@
 // Helpers
 //
 
-import { rm } from 'node:fs/promises'
-import { resolve } from 'node:path'
-import { cancel } from '@clack/prompts'
-import { file, Glob, spawn, write } from 'bun'
-import color from 'picocolors'
-import YAML from 'yaml'
+import { rm } from "node:fs/promises";
+import { resolve } from "node:path";
+import { cancel } from "@clack/prompts";
+import { file, Glob, spawn, write } from "bun";
+import color from "picocolors";
+import YAML from "yaml";
 
-import type { PaddType } from './types'
+import type { PaddType } from "./types";
 
 //
 // Constants
 //
 
-const __cwd = process.cwd()
+const __cwd = process.cwd();
 const {
   bold: BOLD,
   // italic: ITALIC,
   // underline: UNDERLINE,
   dim: DIM,
   // strikethrough: STRIKE,
-} = color
+} = color;
 
 //
 // Functions
 //
 
 function handleCancel() {
-  cancel('Operations cancelled. Exiting...')
-  process.exit(0)
+  cancel("Operations cancelled. Exiting...");
+  process.exit(0);
 }
 
 function deepMerge(
@@ -40,130 +40,130 @@ function deepMerge(
   target: { [key: string]: any },
   // biome-ignore lint/suspicious/noExplicitAny: No clear type for expected data
 ): { [key: string]: any } {
-  const result = { ...source }
+  const result = { ...source };
 
   for (const key in target) {
     if (Object.hasOwn(target, key)) {
       if (Array.isArray(target[key]) && Array.isArray(result[key])) {
-        result[key] = Array.from(new Set([...result[key], ...target[key]]))
+        result[key] = Array.from(new Set([...result[key], ...target[key]]));
       } else if (
-        typeof target[key] === 'object' &&
+        typeof target[key] === "object" &&
         target[key] !== null &&
-        typeof result[key] === 'object' &&
+        typeof result[key] === "object" &&
         result[key] !== null
       ) {
-        result[key] = deepMerge(result[key], target[key])
+        result[key] = deepMerge(result[key], target[key]);
       } else {
-        result[key] = target[key]
+        result[key] = target[key];
       }
     }
   }
 
-  return result
+  return result;
 }
 
 // biome-ignore lint/suspicious/noExplicitAny: No clear type for expected data
 async function editJson(path: string, data: { [key: string]: any }) {
-  const details: JSON = await file(resolve(__cwd, path)).json()
+  const details: JSON = await file(resolve(__cwd, path)).json();
 
-  const payload = deepMerge(details, data)
+  const payload = deepMerge(details, data);
 
-  await write(resolve(path), JSON.stringify(payload, null, 2))
+  await write(resolve(path), JSON.stringify(payload, null, 2));
 
-  return true
+  return true;
 }
 
 // biome-ignore lint/suspicious/noExplicitAny: No clear type for expected data
 async function editYaml(path: string, data: { [key: string]: any }) {
   const raw = await file(resolve(__cwd, path))
     .text()
-    .catch(() => '')
+    .catch(() => "");
 
-  const details = raw.trim() ? YAML.parse(raw) : {}
+  const details = raw.trim() ? YAML.parse(raw) : {};
 
-  const payload = deepMerge(details, data)
+  const payload = deepMerge(details, data);
 
-  await write(resolve(path), YAML.stringify(payload))
+  await write(resolve(path), YAML.stringify(payload));
 
-  return true
+  return true;
 }
 
 function getAvailableFolderName(path: string, name: string): string {
-  let nextName = `${name}${1}`
-  let i = 2
+  let nextName = `${name}${1}`;
+  let i = 2;
   while (file(resolve(path, `${nextName}`)).size > 0) {
-    nextName = `${name}${i}`
-    i++
+    nextName = `${name}${i}`;
+    i++;
   }
-  return nextName
+  return nextName;
 }
 
 async function syncRepositories(
-  type: 'backup' | 'restore',
+  type: "backup" | "restore",
   source: string,
   destination: string,
 ) {
-  const glob = new Glob('**/*')
+  const glob = new Glob("**/*");
   const counts = {
     added: 0,
     updated: 0,
     deleted: 0,
-  }
-  const files = [] as string[]
+  };
+  const files = [] as string[];
 
   const sourceFiles = await Array.fromAsync(
     glob.scan({ cwd: source, dot: true }),
-  )
+  );
 
   const destFiles =
     file(destination).size > 0
       ? await Array.fromAsync(glob.scan({ cwd: destination, dot: true }))
-      : []
+      : [];
 
-  if (type === 'backup') {
+  if (type === "backup") {
     const excludes = [
-      'node_modules',
-      '.git',
-      '.backup',
-      '.venv',
-      'src-tauri',
-      '.lock',
-      '.vscode',
-      '.luarc',
-    ]
+      "node_modules",
+      ".git",
+      ".backup",
+      ".venv",
+      "src-tauri",
+      ".lock",
+      ".vscode",
+      ".luarc",
+    ];
 
     const filteredFiles = sourceFiles.filter(
       (file) => !excludes.some((exclusion) => file.includes(exclusion)),
-    )
+    );
 
-    files.push(...filteredFiles)
-  } else if (type === 'restore') {
-    files.push(...sourceFiles)
+    files.push(...filteredFiles);
+  } else if (type === "restore") {
+    files.push(...sourceFiles);
   }
 
   for (const thisFile of files) {
-    const sourceFile = file(resolve(source, thisFile))
-    const destFile = file(resolve(destination, thisFile))
+    const sourceFile = file(resolve(source, thisFile));
+    const destFile = file(resolve(destination, thisFile));
 
-    const sourceFileStat = await sourceFile.stat()
-    const destFileStat = await destFile.stat().catch(() => undefined)
+    const sourceFileStat = await sourceFile.stat();
+    const destFileStat = await destFile.stat().catch(() => undefined);
 
     if (!destFileStat)
       await write(
         resolve(destination, thisFile),
         await sourceFile.arrayBuffer(),
-      ).then(() => counts.added++)
+      ).then(() => counts.added++);
     else if (destFileStat.atimeMs < sourceFileStat.mtimeMs)
       await write(
         resolve(destination, thisFile),
         await sourceFile.arrayBuffer(),
-      ).then(() => counts.updated++)
+      ).then(() => counts.updated++);
   }
 
-  if (type === 'backup') {
+  if (type === "backup") {
     const filesToDelete = destFiles.filter(
       (destFile) => !files.some((file) => file === destFile),
-    )
+    );
 
     await Promise.all(
       filesToDelete.map(
@@ -173,10 +173,10 @@ async function syncRepositories(
             force: true,
           }).then(() => counts.deleted++),
       ),
-    )
+    );
   }
 
-  return counts
+  return counts;
 }
 
 async function runPadd(pack: PaddType, withExtras = false) {
@@ -189,81 +189,81 @@ async function runPadd(pack: PaddType, withExtras = false) {
     scripts,
     extras,
     destination,
-  } = pack
+  } = pack;
 
-  const src = resolve(__dirname, '../', 'resources', `${type}s`)
-  const dest = __cwd
-
-  if (folder) {
-    const resourcePath = resolve(src, folder)
-    const copyPath = resolve(
-      dest,
-      !destination ? (type === 'doc' ? '_extensions' : './') : destination,
-      (type === 'doc' && folder) || '',
-    )
-
-    await syncRepositories('restore', resourcePath, copyPath)
-      .then(() =>
-        console.log(DIM('Copied components from ') + BOLD(color.green(folder))),
-      )
-      .catch(() =>
-        console.log(DIM('Failed to copy ') + BOLD(color.red(folder))),
-      )
-  }
+  const src = resolve(__dirname, "../", "resources", `${type}s`);
+  const dest = __cwd;
 
   if (dependencies) {
-    const packs = dependencies
+    const packs = dependencies;
 
-    withExtras && extras.dependencies && packs.push(...extras.dependencies)
+    withExtras && extras.dependencies && packs.push(...extras.dependencies);
 
-    await spawn(['bun', 'add', ...packs], {
+    await spawn(["bun", "add", ...packs], {
       cwd: dest,
-      stdio: ['ignore', 'ignore', 'ignore'],
+      stdio: ["ignore", "ignore", "ignore"],
     })
-      .exited.then(() => console.log(DIM('Installed dependencies')))
-      .catch(() => console.warn('Failed to install some dependencies'))
+      .exited.then(() => console.log(DIM("Installed dependencies")))
+      .catch(() => console.warn("Failed to install some dependencies"));
   }
 
   if (devDependencies) {
-    const packs = devDependencies
+    const packs = devDependencies;
 
     withExtras &&
       extras.devDependencies &&
-      packs.push(...extras.devDependencies)
+      packs.push(...extras.devDependencies);
 
-    await spawn(['bun', 'add', '--dev', ...packs], {
+    await spawn(["bun", "add", "--dev", ...packs], {
       cwd: dest,
-      stdio: ['ignore', 'ignore', 'ignore'],
+      stdio: ["ignore", "ignore", "ignore"],
     })
-      .exited.then(() => console.log(DIM('Installed dev dependencies')))
-      .catch(() => console.warn('Failed to install some dev dependencies'))
+      .exited.then(() => console.log(DIM("Installed dev dependencies")))
+      .catch(() => console.warn("Failed to install some dev dependencies"));
   }
 
   if (postinstalls) {
-    let successes = 0
+    let successes = 0;
     for (const installation of postinstalls) {
-      const commands = installation.split(' ')
+      const commands = installation.split(" ");
       await spawn(commands, {
         cwd: dest,
-        stdio: ['ignore', 'ignore', 'ignore'],
-      }).exited.then(() => successes++)
+        stdio: ["ignore", "ignore", "ignore"],
+      }).exited.then(() => successes++);
     }
 
     if (successes === postinstalls.length)
-      console.log(DIM('Successfully ran all post installations'))
+      console.log(DIM("Successfully ran all post installations"));
     else
       console.warn(
         `Successfully ran ${successes} out of ${postinstalls.length} post installations`,
-      )
+      );
   }
 
   if (scripts) {
     const success =
-      (await editJson(resolve(dest, 'package.json'), {
+      (await editJson(resolve(dest, "package.json"), {
         scripts,
-      })) || false
-    if (success) console.log(DIM('Added scripts'))
-    else console.log(DIM('Failed to add scripts'))
+      })) || false;
+    if (success) console.log(DIM("Added scripts"));
+    else console.log(DIM("Failed to add scripts"));
+  }
+
+  if (folder) {
+    const resourcePath = resolve(src, folder);
+    const copyPath = resolve(
+      dest,
+      !destination ? (type === "doc" ? "_extensions" : "./") : destination,
+      (type === "doc" && folder) || "",
+    );
+
+    await syncRepositories("restore", resourcePath, copyPath)
+      .then(() =>
+        console.log(DIM("Copied components from ") + BOLD(color.green(folder))),
+      )
+      .catch(() =>
+        console.log(DIM("Failed to copy ") + BOLD(color.red(folder))),
+      );
   }
 }
 
@@ -275,4 +275,4 @@ export {
   getAvailableFolderName,
   syncRepositories,
   runPadd,
-}
+};
