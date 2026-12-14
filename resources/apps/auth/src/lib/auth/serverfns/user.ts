@@ -36,6 +36,8 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { prisma } from "#/lib/db/prisma";
 import type { User } from "#/generated/prisma/client";
 
+type UserInputs = Pick<User, "name" | "email">;
+
 export const getAllUsers = createServerFn({
   method: "GET",
 }).handler(async () => await prisma.user.findMany());
@@ -43,7 +45,7 @@ export const getAllUsers = createServerFn({
 export const getUser = createServerFn({
   method: "GET",
 })
-  .validator((id: string) => id)
+  .validator((id: User["id"]) => id)
   .handler(
     async ({ data: id }) =>
       await prisma.user.findUnique({
@@ -54,7 +56,7 @@ export const getUser = createServerFn({
 const createUser = createServerFn({
   method: "POST",
 })
-  .validator((data: { name?: string; email: string }) => data)
+  .validator((data: UserInputs) => data)
   .handler(
     async ({ data: { name, email } }) =>
       await prisma.user.create({
@@ -65,19 +67,19 @@ const createUser = createServerFn({
 const updateUser = createServerFn({
   method: "POST",
 })
-  .validator((data: {id:string, payload:}) => data)
+  .validator((data: { id: User["id"]; inputs: UserInputs }) => data)
   .handler(
-    async ({ data: id }) =>
+    async ({ data: { id, inputs } }) =>
       await prisma.user.update({
         where: { id },
-        data: { value: { increment: 1 } },
+        data: inputs,
       }),
   );
 
 const deleteUser = createServerFn({
   method: "POST",
 })
-  .validator((id: string) => id)
+  .validator((id: User["id"]) => id)
   .handler(
     async ({ data: id }) =>
       await prisma.user.delete({

@@ -43,7 +43,7 @@ export const getAllCounters = createServerFn({
 export const getCounter = createServerFn({
   method: "GET",
 })
-  .validator((name: string) => name)
+  .validator((name: Counter["name"]) => name)
   .handler(
     async ({ data: name }) =>
       await prisma.counter.findUnique({
@@ -54,7 +54,7 @@ export const getCounter = createServerFn({
 const incrementCounter = createServerFn({
   method: "POST",
 })
-  .validator((name: string) => name)
+  .validator((name: Counter["name"]) => name)
   .handler(
     async ({ data: name }) =>
       await prisma.counter.update({
@@ -66,7 +66,7 @@ const incrementCounter = createServerFn({
 const createCounter = createServerFn({
   method: "POST",
 })
-  .validator((name?: string) => name)
+  .validator((name?: Counter["name"]) => name)
   .handler(
     async ({ data: name }) =>
       await prisma.counter.create({
@@ -77,7 +77,7 @@ const createCounter = createServerFn({
 const deleteCounter = createServerFn({
   method: "POST",
 })
-  .validator((name: string) => name)
+  .validator((name: Counter["name"]) => name)
   .handler(
     async ({ data: name }) =>
       await prisma.counter.delete({
