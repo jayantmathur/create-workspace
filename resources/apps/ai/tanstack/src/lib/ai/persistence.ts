@@ -47,7 +47,7 @@ export async function ownsThread(
   threadId: string,
 ) {
   const user = await prisma.thread.findFirst({
-    where: { AND: { id: threadId, userId: userId} },
+    where: { id: threadId, userId: userId },
   });
 
   return !!thread
