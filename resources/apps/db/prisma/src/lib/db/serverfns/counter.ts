@@ -93,17 +93,17 @@ export const useMutations = () => {
   });
 
   const { mutate: insert } = useMutation({
-    mutationFn: (name: string) => createCounter({ data: name }),
+    mutationFn: (name: Counter["name"]) => createCounter({ data: name }),
     onSuccess: () => refetch(),
   });
 
   const { mutate: update } = useMutation({
-    mutationFn: (name: string) => incrementCounter({ data: name }),
+    mutationFn: (name: Counter["name"]) => incrementCounter({ data: name }),
     onSuccess: () => refetch(),
   });
 
   const { mutate: remove } = useMutation({
-    mutationFn: (name: string) => deleteCounter({ data: name }),
+    mutationFn: (name: Counter["name"]) => deleteCounter({ data: name }),
     onSuccess: () => refetch(),
   });
 

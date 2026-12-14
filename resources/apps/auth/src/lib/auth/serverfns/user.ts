@@ -95,18 +95,18 @@ export const useMutations = () => {
   });
 
   const { mutate: insert } = useMutation({
-    mutationFn: ({ name, email }: { name?: string; email: string }) =>
+    mutationFn: ({ name, email }: UserInputs) =>
       createUser({ data: { name: name ?? "New User", email } }),
     onSuccess: () => refetch(),
   });
 
   const { mutate: update } = useMutation({
-    mutationFn: (id: string) => updateUser({ data: id }),
+    mutationFn: (id: User["id"]) => updateUser({ data: id }),
     onSuccess: () => refetch(),
   });
 
   const { mutate: remove } = useMutation({
-    mutationFn: (id: string) => deleteUser({ data: id }),
+    mutationFn: (id: User["id"]) => deleteUser({ data: id }),
     onSuccess: () => refetch(),
   });
 
