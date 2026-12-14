@@ -65,7 +65,12 @@
   "db": {
     "type": "app",
     "folder": "db/prisma",
-    "dependencies": ["@prisma/client@7", "@prisma/adapter-pg", "pg"],
+    "dependencies": [
+      "@tanstack/react-query",
+      "@prisma/client@7",
+      "@prisma/adapter-pg",
+      "pg"
+    ],
     "postinstalls": [
       "bun prisma init --datasource-provider postgresql --no-skills"
     ],
