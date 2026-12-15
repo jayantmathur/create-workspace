@@ -28,9 +28,9 @@ export const ModelSelector = ({
   disabled = false,
   onSelection,
 }: ModelSelectorProps) => {
-  const { updateAI } = actions;
+  const { setModel } = actions;
   const handleModelSelect = (model: SelectableModel) => {
-    updateAI({ model: model });
+    setModel(model);
     onSelection?.(model);
   };
 

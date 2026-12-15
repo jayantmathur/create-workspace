@@ -1,4 +1,7 @@
 import { useSelector } from "@tanstack/react-store";
+import type { ComponentProps } from "react";
+
+import { useMutations as useThreadMutations } from "#/lib/ai/serverfns/threads";
 import {
   useChatContext,
   store,
@@ -8,8 +11,6 @@ import { cn } from "#/lib/utils";
 import { PromptInput } from "#/components/ai/prompt-input";
 import { Messages, SuggestionsHero } from "#/components/ai/messages";
 import SUGGESTION_PROMPTS from "#/agents/prompts/suggestions.md?raw";
-
-import type { ComponentProps } from "react";
 
 const suggestions = SUGGESTION_PROMPTS.split("\r\n").filter(
   (suggestion) => suggestion.length > 0,
@@ -22,20 +23,23 @@ export function ChatSession({
   const { messages, sendMessage, error, stop, status, subagents } =
     useChatContext();
   const stops = [stop, ...subagents.flatMap((agent) => agent.stop)];
+  const { insert: createThread } = useThreadMutations();
   const { current } = useSelector(store);
-  const { updateThread } = actions;
+  const { setThread } = actions;
 
-  const handleSubmit = (text: string) => {
+  const handleSubmit = async (text: string) => {
     if (!text.trim()) return;
     const message = text.trim();
 
     const title = message.length > 40 ? `${message.slice(0, 40)}…` : message;
 
-    if (current.title === "New chat")
-      updateThread(current.id, (current) => ({
-        ...current,
-        title,
-      }));
+    if (current.id === "placeholder") {
+      const newThread = await createThread({
+        title: title,
+      });
+
+      setThread(newThread);
+    }
 
     sendMessage(message, {});
   };

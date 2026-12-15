@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useSelector } from "@tanstack/react-store";
 import { ChatSession } from "#/components/ai/chat";
 import { store, ChatProvider } from "#/components/ai/stream-provider";
+import { getThread, createThread } from "#/lib/ai/serverfns/threads";
 
 export const Route = createFileRoute("/ai/")({
   component: AI,
@@ -9,8 +10,13 @@ export const Route = createFileRoute("/ai/")({
 
 function AI() {
   const { current, model, reasoning } = useSelector(store);
+
   return (
-    <ChatProvider threadId={current?.id} model={model} reasoning={reasoning}>
+    <ChatProvider
+      threadId={current?.id ?? "placeholder"}
+      model={model}
+      reasoning={reasoning}
+    >
       <ChatSession />
     </ChatProvider>
   );

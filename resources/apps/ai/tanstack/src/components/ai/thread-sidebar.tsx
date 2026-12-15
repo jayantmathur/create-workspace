@@ -1,6 +1,10 @@
-import { useSelector } from "@tanstack/react-store";
 import type { ComponentProps } from "react";
+import { useSelector } from "@tanstack/react-store";
 import { GalleryVerticalEnd, Plus, Trash2, MoreHorizontal } from "lucide-react";
+
+import { useMutations as useThreadMutations } from "#/lib/ai/serverfns/threads";
+import { store, actions } from "#/components/ai/stream-provider";
+
 import {
   Sidebar,
   SidebarContent,
@@ -25,16 +29,17 @@ import {
   DropdownMenuTrigger,
 } from "#/components/ui/dropdown-menu";
 import { Button } from "#/components/ui/button";
-import { store, actions } from "#/components/ai/stream-provider";
 
 type ThreadSidebarProps = ComponentProps<typeof Sidebar> & {};
 
 export function ThreadSidebar({ className, ...props }: ThreadSidebarProps) {
-  const [current, threads] = useSelector(store, ({ current, threads }) => [
-    current,
-    threads,
-  ]);
-  const { createThread, deleteThread, selectThread, refresh } = actions;
+  const {
+    data: threads,
+    insert: createThread,
+    remove: deleteThread,
+  } = useThreadMutations();
+  const { current } = useSelector(store);
+  const { selectThread } = actions;
   const { isMobile } = useSidebar();
 
   return (
@@ -86,10 +91,7 @@ export function ThreadSidebar({ className, ...props }: ThreadSidebarProps) {
                       <DropdownMenuItem
                         aria-label="Delete conversation"
                         variant="destructive"
-                        onPointerDown={() => {
-                          deleteThread(id);
-                          refresh();
-                        }}
+                        onPointerDown={() => deleteThread(id)}
                       >
                         <Trash2 /> Delete
                       </DropdownMenuItem>
@@ -103,12 +105,7 @@ export function ThreadSidebar({ className, ...props }: ThreadSidebarProps) {
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenuButton asChild>
-          <Button
-            onPointerDown={() => {
-              createThread();
-              refresh();
-            }}
-          >
+          <Button onPointerDown={() => createThread()}>
             <Plus />
             New chat
           </Button>

@@ -51,21 +51,35 @@ export const getThread = createServerFn({
       }),
   );
 
-const upsertThread = createServerFn({
+const createThread = createServerFn({
   method: "POST",
 })
-  .validator((data: Pick<Thread, "id" | "userId" | "title">) => data)
+  .validator((data: Pick<Thread, "title" | "userId">) => data)
   .handler(
-    async ({ data: { id, title, userId } }) =>
-      await prisma.thread.upsert({
-        where: { id },
-        create: {
-          id: crypto.randomUUID(),
-          title: title?.trim().slice(0, 200) || "New Thread",
-          userId: userId,
+    async ({
+      data: {
+        title,
+        // userId
+      },
+    }) =>
+      await prisma.thread.create({
+        data: {
+          title: title,
+          // userId: userId,
         },
-        update: {
-          title: title?.trim().slice(0, 200) || "New Thread",
+      }),
+  );
+
+const updateThread = createServerFn({
+  method: "POST",
+})
+  .validator((data: Pick<Thread, "id" | "title">) => data)
+  .handler(
+    async ({ data: { id, title } }) =>
+      await prisma.thread.update({
+        where: { id },
+        data: {
+          title: title,
         },
       }),
   );
@@ -90,11 +104,31 @@ export const useMutations = () => {
 
   const { mutate: insert } = useMutation({
     mutationFn: ({
+      title,
+      // userId,
+    }: Pick<Thread, "id" | "userId" | "title">) =>
+      createThread({
+        data: {
+          title: title?.trim().slice(0, 200) ?? "New Thread",
+          // userId: userId
+        },
+      }),
+    onSuccess: () => refetch(),
+  });
+
+  const { mutate: update } = useMutation({
+    mutationFn: ({
       id,
       title,
-      userId,
+      // userId,
     }: Pick<Thread, "id" | "userId" | "title">) =>
-      upsertThread({ data: { id: id, title: title ?? "New Thread", userId } }),
+      updateThread({
+        data: {
+          id: id,
+          title: title?.trim().slice(0, 200) ?? "New Thread",
+          // userId: userId
+        },
+      }),
     onSuccess: () => refetch(),
   });
 
@@ -106,6 +140,7 @@ export const useMutations = () => {
   return {
     data,
     insert,
+    update,
     remove,
   };
 };

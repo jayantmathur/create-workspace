@@ -1,7 +1,7 @@
 model Thread {
-  id     String @id
-  userId String
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id String @id @unique @default(nanoid())
+  // userId String
+  // user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   messages Message[]
 
@@ -9,11 +9,12 @@ model Thread {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([userId, updatedAt])
+  // @@index([userId])
+  @@index([updatedAt])
 }
 
 model Message {
-  id String @id @default(cuid())
+  id String @id @unique @default(cuid())
 
   threadId String
   thread   Thread @relation(fields: [threadId], references: [id], onDelete: Cascade)
@@ -23,6 +24,5 @@ model Message {
 
   createdAt DateTime @default(now())
 
-  @@unique([threadId])
   @@index([threadId])
 }

@@ -29,9 +29,9 @@ export const ReasoningSelector = ({
   disabled = false,
   onSelection,
 }: ReasoningSelectorProps) => {
-  const { updateAI } = actions;
+  const { setReasoning } = actions;
   const handleReasoningSelect = (reasoning: ReasoningEffort) => {
-    updateAI({ reasoning: reasoning });
+    setReasoning(reasoning);
     onSelection?.(reasoning);
   };
 
