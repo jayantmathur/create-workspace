@@ -171,7 +171,8 @@
     ],
     "postinstalls": [
       "bunx --bun shadcn@latest add --silent --overwrite message-scroller message bubble tooltip empty input-group trace code-block item combobox spinner sidebar badge",
-      "cnwx padd --pack form"
+      "cnwx padd --pack form",
+      "cnwx padd --pack auth"
     ]
   },
   "ai:langchain": {
