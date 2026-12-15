@@ -4,11 +4,11 @@ Reference doc for CRUD: https://www.prisma.io/docs/orm/v7/prisma-client/queries/
 
 Example use
 
-* import { useMutations as useThreadMutations } from "#/lib/db/serverfns/user";
+* import { useMutations as useThreadMutations } from "#/lib/ai/serverfns/threads";
 import { Button } from "#/components/ui/button";
 
 export function Component() {
-*  const { data: threads, insert: manageThread } = useThreadMutations();
+*  const { data: threads, insert: upsertThread } = useThreadMutations();
 
   return (
     <>
@@ -22,8 +22,8 @@ export function Component() {
         </>
       )}
 
-*     <Button onPointerDown={() => manageThread(SAMPLE_USER_ID)}>
-        Update Thread ({SAMPLE_USER_NAME})
+*     <Button onPointerDown={() => upsertThread({ id, title, userId })}>
+        Update Thread ({SAMPLE_THREAD_NAME})
       </Button>
     </>
   );
