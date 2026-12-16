@@ -11,33 +11,46 @@ export const persistence = memoryPersistence();
 import {
   defineAIPersistence,
   defineMessageStore,
-} from '@tanstack/ai-persistence'
+} from "@tanstack/ai-persistence";
+import type { ModelMessage } from "@tanstack/ai";
 import { prisma } from "#/lib/db/prisma";
-import type { Thread } from "#/generated/prisma/client";
 
 export const persistence = defineAIPersistence({
   stores: {
     messages: defineMessageStore({
       loadThread: async (threadId) => {
-        const { messages } = await prisma.thread.findUnique({
-          where: { id: threadId },
-          select: { messages: true }
+        const messages = await prisma.message.findMany({
+          where: { threadId },
+          orderBy: { sequence: "asc" },
         });
 
-        return messages ?? []
+        return messages.map(
+          (message) => message.data as unknown as ModelMessage,
+        );
       },
 
-      saveThread: async (threadId, transcript) => await prisma.thread.upsert({
-          where: { id: threadId },
-          create: {
-            id: crypto.randomUUID(),
-            title: "New Thread",
-            messages: transcript
-          },
-          update: {
-            messages: transcript,
-          },
-        })),
+      saveThread: async (threadId, messages) =>
+        await prisma.$transaction(async (tx) => {
+          await tx.thread.upsert({
+            where: { id: threadId },
+            create: { id: threadId },
+            update: {},
+          });
+
+          await tx.message.deleteMany({
+            where: { threadId },
+          });
+
+          if (messages.length > 0) {
+            await tx.message.createMany({
+              data: messages.map((message, sequence) => ({
+                threadId,
+                sequence,
+                data: message as any,
+              })),
+            });
+          }
+        }),
     }),
   },
 })

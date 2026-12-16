@@ -7,8 +7,6 @@ model User {
     updatedAt     DateTime  @updatedAt
     sessions      Session[]
     accounts      Account[]
-
-    @@map("user")
 }
 
 model Session {
@@ -23,7 +21,6 @@ model Session {
     user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
     @@index([userId])
-    @@map("session")
 }
 
 model Account {
@@ -43,7 +40,6 @@ model Account {
     updatedAt             DateTime  @updatedAt
 
     @@index([userId])
-    @@map("account")
 }
 
 model Verification {
@@ -55,5 +51,4 @@ model Verification {
     updatedAt  DateTime @updatedAt
 
     @@index([identifier])
-    @@map("verification")
 }
