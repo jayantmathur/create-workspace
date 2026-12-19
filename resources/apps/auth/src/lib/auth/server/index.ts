@@ -1,10 +1,7 @@
-import { createServerFn } from "@tanstack/react-start";
-import { getRequestHeaders } from "@tanstack/react-start/server";
-import { redirect } from "@tanstack/react-router";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
-import { prisma } from "#/lib/db/prisma";
+import { prisma } from "#/lib/prisma/server";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -23,15 +20,4 @@ export const auth = betterAuth({
   advanced: {
     database: { joins: true },
   },
-});
-
-export const checkAuth = createServerFn({ method: "GET" }).handler(async () => {
-  const headers = getRequestHeaders();
-  const session = await auth.api.getSession({ headers });
-
-  if (!session) {
-    throw redirect({ to: "/auth/signin" });
-  }
-
-  return session;
 });

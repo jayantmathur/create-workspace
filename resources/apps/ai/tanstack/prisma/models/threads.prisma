@@ -1,7 +1,7 @@
 model Thread {
   id        String    @id @unique @default(nanoid())
-  // userId String
-  // user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // userId    String
+  // user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   messages  Message[]
   title     String?
   createdAt DateTime  @default(now())

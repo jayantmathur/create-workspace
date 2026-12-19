@@ -4,7 +4,7 @@ Reference doc for CRUD: https://www.prisma.io/docs/orm/v7/prisma-client/queries/
 
 Example use
 
-* import { useMutations as useCounterMutations } from "#/lib/db/serverfns/counter";
+* import { useMutations as useCounterMutations } from "#/lib/prisma/functions/counter";
 import { Button } from "#/components/ui/button";
 
 export function Component() {
@@ -33,7 +33,7 @@ export function Component() {
 
 import { createServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { prisma } from "#/lib/db/prisma";
+import { prisma } from "#/lib/prisma/server";
 import type { Counter } from "#/generated/prisma/client";
 
 export const getAllCounters = createServerFn({
@@ -92,17 +92,17 @@ export const useMutations = () => {
     refetchInterval: 5000,
   });
 
-  const { mutate: insert } = useMutation({
+  const { mutateAsync: insert } = useMutation({
     mutationFn: (name: Counter["name"]) => createCounter({ data: name }),
     onSuccess: () => refetch(),
   });
 
-  const { mutate: update } = useMutation({
+  const { mutateAsync: update } = useMutation({
     mutationFn: (name: Counter["name"]) => incrementCounter({ data: name }),
     onSuccess: () => refetch(),
   });
 
-  const { mutate: remove } = useMutation({
+  const { mutateAsync: remove } = useMutation({
     mutationFn: (name: Counter["name"]) => deleteCounter({ data: name }),
     onSuccess: () => refetch(),
   });

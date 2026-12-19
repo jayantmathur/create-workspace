@@ -25,17 +25,17 @@ export const useListMutations = () => {
     refetchInterval: 3000,
   });
 
-  const { mutate: addItem } = useMutation({
+  const { mutateAsync: addItem } = useMutation({
     mutationFn: (data: Listitem) => insertItem({ data }),
     onSuccess: () => refetch(),
   });
 
-  const { mutate: updateItem } = useMutation({
+  const { mutateAsync: updateItem } = useMutation({
     mutationFn: (data: Listitem) => updateItem({ data }),
     onSuccess: () => refetch(),
   });
 
-  const { mutate: deleteItem } = useMutation({
+  const { mutateAsync: deleteItem } = useMutation({
     mutationFn: (data: Listitem) => deleteItem({ data }),
     onSuccess: () => refetch(),
   });

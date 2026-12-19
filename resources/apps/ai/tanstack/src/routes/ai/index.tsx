@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useSelector } from "@tanstack/react-store";
 import { ChatSession } from "#/components/ai/chat";
 import { store, ChatProvider } from "#/components/ai/stream-provider";
-import { getThread, createThread } from "#/lib/ai/serverfns/threads";
+import { getThread, createThread } from "#/lib/ai/functions/threads";
 
 export const Route = createFileRoute("/ai/")({
   component: AI,

@@ -1,20 +1,23 @@
 import { useState } from "react";
-import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "#/components/ui/button";
 import { useSession, signOut, signUp } from "#/lib/auth/client";
-import { getCounter, incrementCounter } from "#/lib/auth/counter";
+import {
+  getCounter,
+  useMutations as useCounterMutations,
+} from "#/lib/prisma/functions/counter";
 
 export const Route = createFileRoute("/(authed)/dashboard")({
-  loader: () => getCounter(),
+  loader: () => getCounter({ data: "clicker" }),
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  const { invalidate } = useRouter();
   const initialCount = Route.useLoaderData();
   const { data: session } = useSession();
+  const { update: incrementCounter } = useCounterMutations();
 
-  const [count, setCount] = useState(initialCount);
+  const [count, setCount] = useState(initialCount?.value);
 
   return (
     <>
@@ -42,8 +45,8 @@ function RouteComponent() {
           <Button
             variant="outline"
             onClick={async () => {
-              const newCount = await incrementCounter();
-              setCount(newCount);
+              const newCount = await incrementCounter("clicker");
+              setCount(newCount.value);
             }}
           >
             Click me!
@@ -53,7 +56,6 @@ function RouteComponent() {
             variant="destructive"
             onClick={async () => {
               await signOut();
-              await invalidate();
             }}
           >
             Sign out

@@ -1,18 +1,21 @@
 model User {
-    id            String    @id @unique @default(cuid())
+    id            String    @id
     name          String
-    email         String    @unique
+    email         String
     emailVerified Boolean   @default(false)
+    image         String?
     createdAt     DateTime  @default(now())
     updatedAt     DateTime  @updatedAt
     sessions      Session[]
     accounts      Account[]
+
+    @@unique([email])
 }
 
 model Session {
     id        String   @id
     expiresAt DateTime
-    token     String   @unique
+    token     String
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
     ipAddress String?
@@ -20,6 +23,7 @@ model Session {
     userId    String
     user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+    @@unique([token])
     @@index([userId])
 }
 

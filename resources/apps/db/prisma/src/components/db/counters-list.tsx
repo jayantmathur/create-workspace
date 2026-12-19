@@ -1,4 +1,4 @@
-import { useMutations as useCounterMutations } from "#/lib/db/serverfns/counter";
+import { useMutations as useCounterMutations } from "#/lib/prisma/functions/counter";
 import { Button } from "#/components/ui/button";
 
 const SAMPLE_COUNTER_NAME = "clicker";

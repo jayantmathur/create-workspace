@@ -47,12 +47,12 @@ function RouteComponent() {
       setAuthError(null);
 
       console.log("Signing in user", { email });
-      // const { error } = await signIn.email({ email, password });
+      const { error } = await signIn.email({ email, password });
 
-      // if (error) {
-      //   setAuthError(error.message ?? "An unknown error occurred.");
-      //   return;
-      // }
+      if (error) {
+        setAuthError(error.message ?? "An unknown error occurred.");
+        return;
+      }
       await router.invalidate();
       await router.navigate({ to: "/" });
       form.reset();

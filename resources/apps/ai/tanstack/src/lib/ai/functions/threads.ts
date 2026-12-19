@@ -4,7 +4,7 @@ Reference doc for CRUD: https://www.prisma.io/docs/orm/v7/prisma-client/queries/
 
 Example use
 
-* import { useMutations as useThreadMutations } from "#/lib/ai/serverfns/threads";
+* import { useMutations as useThreadMutations } from "#/lib/ai/functions/threads";
 import { Button } from "#/components/ui/button";
 
 export function Component() {
@@ -33,7 +33,7 @@ export function Component() {
 
 import { createServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { prisma } from "#/lib/db/prisma";
+import { prisma } from "#/lib/prisma/server";
 import type { Thread } from "#/generated/prisma/client";
 
 export const getAllThreads = createServerFn({
@@ -102,7 +102,7 @@ export const useMutations = () => {
     refetchInterval: 5000,
   });
 
-  const { mutate: insert } = useMutation({
+  const { mutateAsync: insert } = useMutation({
     mutationFn: ({
       title,
       // userId,
@@ -116,7 +116,7 @@ export const useMutations = () => {
     onSuccess: () => refetch(),
   });
 
-  const { mutate: update } = useMutation({
+  const { mutateAsync: update } = useMutation({
     mutationFn: ({
       id,
       title,
@@ -132,7 +132,7 @@ export const useMutations = () => {
     onSuccess: () => refetch(),
   });
 
-  const { mutate: remove } = useMutation({
+  const { mutateAsync: remove } = useMutation({
     mutationFn: (id: Thread["id"]) => deleteThread({ data: id }),
     onSuccess: () => refetch(),
   });
