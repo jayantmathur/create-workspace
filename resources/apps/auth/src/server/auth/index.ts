@@ -1,7 +1,7 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
-import { prisma } from "#/lib/prisma/server";
+import { prisma } from "#/server/prisma";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {

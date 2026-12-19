@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getAgentGraph, getCheckpointer } from "#/lib/ai/server/registry";
-import { listThreads } from "#/lib/ai/server/threads";
+import { getAgentGraph, getCheckpointer } from "#/server/ai/registry";
+import { listThreads } from "#/server/ai/threads";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";

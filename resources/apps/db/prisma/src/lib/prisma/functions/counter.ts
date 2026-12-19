@@ -33,7 +33,7 @@ export function Component() {
 
 import { createServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { prisma } from "#/lib/prisma/server";
+import { prisma } from "#/server/prisma";
 import type { Counter } from "#/generated/prisma/client";
 
 export const getAllCounters = createServerFn({

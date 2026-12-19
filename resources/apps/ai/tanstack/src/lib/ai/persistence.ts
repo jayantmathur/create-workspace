@@ -13,7 +13,7 @@ import {
   defineMessageStore,
 } from "@tanstack/ai-persistence";
 import type { ModelMessage } from "@tanstack/ai";
-import { prisma } from "#/lib/prisma/server";
+import { prisma } from "#/server/prisma";
 
 export const persistence = defineAIPersistence({
   stores: {

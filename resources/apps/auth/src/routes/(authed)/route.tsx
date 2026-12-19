@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { authMiddleware } from "#/middleware/auth";
-import { checkAuth } from "#/lib/auth/server";
+import { checkAuth } from "#/lib/auth/functions/check";
 
 export const Route = createFileRoute("/(authed)")({
   component: RouteComponent,

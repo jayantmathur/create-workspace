@@ -19,7 +19,7 @@ import {
   persistence,
   //  ownsThread
 } from "#/lib/ai/persistence";
-// import { checkAuth } from "#/lib/auth/server";
+// import { checkAuth } from "#/server/auth";
 import type { SelectableModel, ReasoningEffort } from "#/lib/ai/types";
 
 import SYSTEM_PROMPT from "#/agents/prompts/system.md?raw";
