@@ -39,7 +39,7 @@ export function ThreadSidebar({ className, ...props }: ThreadSidebarProps) {
     remove: deleteThread,
   } = useThreadMutations();
   const { current } = useSelector(store);
-  const { selectThread } = actions;
+  const { setThread } = actions;
   const { isMobile } = useSidebar();
 
   return (
@@ -60,52 +60,60 @@ export function ThreadSidebar({ className, ...props }: ThreadSidebarProps) {
           <SidebarGroupLabel>Recent conversations</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {threads.map(({ id, createdAt, title }) => (
-                <DropdownMenu key={id}>
-                  <SidebarMenuItem className="group/thread flex items-center">
-                    <SidebarMenuButton
-                      isActive={id === current?.id}
-                      className="-mr-8 pr-8"
-                      onPointerDown={() => selectThread(id)}
-                    >
-                      <span className="truncate">{title}</span>
-                    </SidebarMenuButton>
-                    <DropdownMenuTrigger asChild>
-                      <Button
-                        className="opacity-0 group-hover/thread:opacity-100"
-                        variant={null}
-                        size="icon-sm"
-                        aria-label={`Options for ${title}`}
+              {threads?.map((thread) => {
+                const { id, createdAt, title } = thread;
+                return (
+                  <DropdownMenu key={id}>
+                    <SidebarMenuItem className="group/thread flex items-center">
+                      <SidebarMenuButton
+                        isActive={id === current?.id}
+                        className="-mr-8 pr-8"
+                        onPointerDown={() => setThread(thread)}
                       >
-                        <MoreHorizontal />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent
-                      side={isMobile ? "bottom" : "right"}
-                      align={isMobile ? "end" : "start"}
-                      className="min-w-48"
-                    >
-                      <DropdownMenuItem aria-label="Created at" disabled>
-                        {createdAt}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        aria-label="Delete conversation"
-                        variant="destructive"
-                        onPointerDown={() => deleteThread(id)}
+                        <span className="truncate">{title}</span>
+                      </SidebarMenuButton>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          className="opacity-0 group-hover/thread:opacity-100"
+                          variant={null}
+                          size="icon-sm"
+                          aria-label={`Options for ${title}`}
+                        >
+                          <MoreHorizontal />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent
+                        side={isMobile ? "bottom" : "right"}
+                        align={isMobile ? "end" : "start"}
+                        className="min-w-48"
                       >
-                        <Trash2 /> Delete
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </SidebarMenuItem>
-                </DropdownMenu>
-              ))}
+                        <DropdownMenuItem aria-label="Created at" disabled>
+                          {createdAt.toISOString()}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          aria-label="Delete conversation"
+                          variant="destructive"
+                          onPointerDown={() => deleteThread(id)}
+                        >
+                          <Trash2 /> Delete
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </SidebarMenuItem>
+                  </DropdownMenu>
+                );
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenuButton asChild>
-          <Button onPointerDown={() => createThread()}>
+          <Button
+            onPointerDown={async () => {
+              const newThread = await createThread({ title: "New chat" });
+              setThread(newThread);
+            }}
+          >
             <Plus />
             New chat
           </Button>

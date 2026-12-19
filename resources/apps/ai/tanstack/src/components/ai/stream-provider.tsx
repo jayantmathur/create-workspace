@@ -47,13 +47,13 @@ export function useChatContext() {
 }
 
 type ThreadsStore = {
-  current: Thread;
+  current?: Thread;
   model: SelectableModel;
   reasoning: ReasoningEffort;
 };
 
 export const store = createStore<ThreadsStore>({
-  current: null,
+  current: undefined,
   model: DEFAULT_MODEL,
   reasoning: "minimal",
 });

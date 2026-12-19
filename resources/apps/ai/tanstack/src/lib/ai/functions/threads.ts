@@ -97,7 +97,7 @@ const deleteThread = createServerFn({
 
 export const useMutations = () => {
   const { data, refetch } = useQuery<Thread[]>({
-    queryKey: ["counters"],
+    queryKey: ["threads"],
     queryFn: () => getAllThreads(),
     refetchInterval: 5000,
   });

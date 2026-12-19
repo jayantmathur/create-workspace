@@ -33,7 +33,7 @@ export function ChatSession({
 
     const title = message.length > 40 ? `${message.slice(0, 40)}…` : message;
 
-    if (current.id === "placeholder") {
+    if (!current || current.id === "placeholder") {
       const newThread = await createThread({
         title: title,
       });

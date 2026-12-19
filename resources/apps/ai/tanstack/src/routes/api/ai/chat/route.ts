@@ -2,16 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   chat,
   chatParamsFromRequest,
-  // decide,
-  // subagentRoute,
+  decide,
+  subagentRoute,
   toServerSentEventsResponse,
 } from "@tanstack/ai";
 
-import { createOpenaiChat } from "@tanstack/ai-openai";
 import { createOpenRouterText } from "@tanstack/ai-openrouter";
-import { createAnthropicChat } from "@tanstack/ai-anthropic";
+// import { createOpenaiChat } from "@tanstack/ai-openai";
+// import { createAnthropicChat } from "@tanstack/ai-anthropic";
 import { createCloudflareText } from "@tanstack/ai-cloudflare";
-// import { typesafeDecider } from "@tanstack/ai-typesafe";
+import { typesafeDecider } from "@tanstack/ai-typesafe";
 
 import { withPersistence, reconstructChat } from "@tanstack/ai-persistence";
 
@@ -26,7 +26,7 @@ import SYSTEM_PROMPT from "#/agents/prompts/system.md?raw";
 import { DEFAULT_MODEL } from "#/agents/models";
 import { skillsMiddleware } from "#/agents/skills/provider";
 import { toolsSelector } from "#/agents/tools/provider";
-// import { subAgentSelector } from "#/agents/subagents/provider";
+import { subAgentSelector } from "#/agents/subagents/provider";
 
 export const Route = createFileRoute("/api/ai/chat")({
   server: {
@@ -68,26 +68,26 @@ async function POST({ request }: { request: Request }) {
           accountId: process.env.CLOUDFLARE_ACCOUNT_ID!,
           apiKey: process.env.CLOUDFLARE_API_KEY!,
         });
-      case "microsoft foundry":
-        if (chefSlug === "anthropic") {
-          return createAnthropicChat(
-            // @ts-expect-error
-            id,
-            process.env.AZURE_OPENAI_API_KEY!,
-            {
-              baseURL: `${process.env.AZURE_AI_ENDPOINT}/anthropic`,
-            },
-          );
-        }
+      // case "microsoft foundry":
+      //   if (chefSlug === "anthropic") {
+      //     return createAnthropicChat(
+      //       // @ts-expect-error
+      //       id,
+      //       process.env.AZURE_OPENAI_API_KEY!,
+      //       {
+      //         baseURL: `${process.env.AZURE_AI_ENDPOINT}/anthropic`,
+      //       },
+      //     );
+      //   }
 
-        return createOpenaiChat(
-          // @ts-expect-error
-          id,
-          process.env.AZURE_OPENAI_API_KEY!,
-          {
-            baseURL: `${process.env.AZURE_AI_ENDPOINT}/openai/v1`,
-          },
-        );
+      //   return createOpenaiChat(
+      //     // @ts-expect-error
+      //     id,
+      //     process.env.AZURE_OPENAI_API_KEY!,
+      //     {
+      //       baseURL: `${process.env.AZURE_AI_ENDPOINT}/openai/v1`,
+      //     },
+      //   );
     }
   })();
 
@@ -104,26 +104,26 @@ async function POST({ request }: { request: Request }) {
       skillsMiddleware(["fruit-recommender"]),
     ],
     tools: toolsSelector(["internet_search"]),
-    // subagents: {
-    //   agents: subAgentSelector(undefined, true),
-    //   // strategy: "handoff",
-    //   router: async ({ messages, agents, abortSignal }) => {
-    //     const state = messages.at(-1);
-    //     if (state === undefined) return "main";
+    subagents: {
+      agents: subAgentSelector(undefined, true),
+      // strategy: "handoff",
+      router: async ({ messages, agents, abortSignal }) => {
+        const state = messages.at(-1);
+        if (state === undefined) return "main";
 
-    //     const route = subagentRoute(agents);
-    //     const result = await decide({
-    //       adapter: typesafeDecider("diffusiongemma-26b", {
-    //         baseURL: process.env.TYPESAFE_BASE_URL,
-    //       }),
-    //       state,
-    //       questions: route.questions,
-    //       abortSignal,
-    //     });
-    //     const pick = route.pick(result);
-    //     return pick;
-    //   },
-    // },
+        const route = subagentRoute(agents);
+        const result = await decide({
+          adapter: typesafeDecider("openjev-latest", {
+            baseURL: process.env.TYPESAFE_BASE_URL,
+          }),
+          state,
+          questions: route.questions,
+          abortSignal,
+        });
+        const pick = route.pick(result);
+        return pick;
+      },
+    },
     // toolExecution: "sequential",
     retry: { maxRetries: 2, maxWaitMs: 300000 },
     reasoning: {
