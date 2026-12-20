@@ -38,7 +38,18 @@ import type { Thread } from "#/generated/prisma/client";
 
 export const getAllThreads = createServerFn({
   method: "GET",
-}).handler(async () => await prisma.thread.findMany());
+}).handler(
+  async () =>
+    await prisma.thread.findMany({
+      where: {
+        NOT: {
+          id: {
+            contains: "subagent",
+          },
+        },
+      },
+    }),
+);
 
 export const getThread = createServerFn({
   method: "GET",
@@ -106,7 +117,7 @@ export const useMutations = () => {
     mutationFn: ({
       title,
       // userId,
-    }: Pick<Thread, "id" | "userId" | "title">) =>
+    }: Pick<Thread, "userId" | "title">) =>
       createThread({
         data: {
           title: title?.trim().slice(0, 200) ?? "New Thread",

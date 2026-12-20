@@ -23,7 +23,7 @@ export function ChatSession({
   const { messages, sendMessage, error, stop, status, subagents } =
     useChatContext();
   const stops = [stop, ...subagents.flatMap((agent) => agent.stop)];
-  const { insert: createThread } = useThreadMutations();
+  const { insert: createThread, update: updateThread } = useThreadMutations();
   const { current } = useSelector(store);
   const { setThread } = actions;
 
@@ -39,6 +39,8 @@ export function ChatSession({
       });
 
       setThread(newThread);
+    } else if (current.title === "New chat") {
+      updateThread({ id: current.id, title: title });
     }
 
     sendMessage(message, {});

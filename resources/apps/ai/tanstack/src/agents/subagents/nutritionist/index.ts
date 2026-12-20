@@ -10,9 +10,11 @@ export const nutritionist = defineAgent({
   name: "nutritionist",
   description:
     "Does this turn need information on food nutrition? Answer yes only when the user asks for health or nutrition data. Answer no otherwise",
-  run: (ctx) =>
-    chat({
-      adapter: getAgent(),
+  run: (ctx) => {
+    const subagent = getAgent();
+
+    return chat({
+      adapter: subagent!,
       messages: ctx.messages,
       threadId: ctx.threadId,
       runId: ctx.runId,
@@ -23,5 +25,6 @@ export const nutritionist = defineAgent({
       systemPrompts: [SYSTEM_PROMPT],
       // middleware: [skillsMiddleware()],
       tools: toolsSelector(["get_nutrition"]),
-    }),
+    });
+  },
 });
