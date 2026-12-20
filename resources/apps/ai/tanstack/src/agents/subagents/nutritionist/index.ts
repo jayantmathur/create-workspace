@@ -12,7 +12,6 @@ export const nutritionist = defineAgent({
     "Does this turn need information on food nutrition? Answer yes only when the user asks for health or nutrition data. Answer no otherwise",
   run: (ctx) => {
     const subagent = getAgent();
-
     return chat({
       adapter: subagent!,
       messages: ctx.messages,

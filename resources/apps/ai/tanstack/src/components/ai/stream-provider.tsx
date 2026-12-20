@@ -29,8 +29,8 @@ export function ChatProvider({
     threadId,
     connection: fetchServerSentEvents("/api/ai/chat"),
     forwardedProps: { model, reasoning },
-    // persistence: true, // to keep the chat in memory and persist in the database (via the persistence adapter)
-    persistence: sessionStoragePersistence(), // to keep the chat in browser (tab) session storage ONLY
+    persistence: true, // to keep the chat in memory and persist in the database (via the persistence adapter)
+    // persistence: sessionStoragePersistence(), // to keep the chat in browser (tab) session storage ONLY
   });
 
   return <ChatContext.Provider value={chat}>{children}</ChatContext.Provider>;
@@ -47,13 +47,19 @@ export function useChatContext() {
 }
 
 type ThreadsStore = {
-  current?: Thread;
+  current: Thread;
   model: SelectableModel;
   reasoning: ReasoningEffort;
 };
 
 export const store = createStore<ThreadsStore>({
-  current: undefined,
+  current: {
+    id: crypto.randomUUID(),
+    messages: [],
+    title: "New chat",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  } as Thread,
   model: DEFAULT_MODEL,
   reasoning: "minimal",
 });

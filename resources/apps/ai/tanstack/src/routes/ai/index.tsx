@@ -11,11 +11,7 @@ function AI() {
   const { current, model, reasoning } = useSelector(store);
 
   return (
-    <ChatProvider
-      threadId={current?.id ?? "placeholder"}
-      model={model}
-      reasoning={reasoning}
-    >
+    <ChatProvider threadId={current.id} model={model} reasoning={reasoning}>
       <ChatSession />
     </ChatProvider>
   );

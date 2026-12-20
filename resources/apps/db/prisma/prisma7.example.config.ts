@@ -4,7 +4,7 @@
 import "dotenv/config";
 import { defineConfig } from "prisma/config";
 
-// loadEnv({ path: ".env.db" }); // if need to load from a file other than .env
+// loadEnv({ path: ".env.local" }); // if need to load from a file other than .env
 
 export default defineConfig({
   schema: "prisma/",

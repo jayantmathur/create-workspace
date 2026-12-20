@@ -62,34 +62,18 @@ export const getThread = createServerFn({
       }),
   );
 
-const createThread = createServerFn({
-  method: "POST",
-})
-  .validator((data: Pick<Thread, "title" | "userId">) => data)
-  .handler(
-    async ({
-      data: {
-        title,
-        // userId
-      },
-    }) =>
-      await prisma.thread.create({
-        data: {
-          title: title,
-          // userId: userId,
-        },
-      }),
-  );
-
-const updateThread = createServerFn({
+const upsertThread = createServerFn({
   method: "POST",
 })
   .validator((data: Pick<Thread, "id" | "title">) => data)
   .handler(
     async ({ data: { id, title } }) =>
-      await prisma.thread.update({
+      await prisma.thread.upsert({
         where: { id },
-        data: {
+        create: {
+          title: title,
+        },
+        update: {
           title: title,
         },
       }),
@@ -113,27 +97,13 @@ export const useMutations = () => {
     refetchInterval: 5000,
   });
 
-  const { mutateAsync: insert } = useMutation({
-    mutationFn: ({
-      title,
-      // userId,
-    }: Pick<Thread, "userId" | "title">) =>
-      createThread({
-        data: {
-          title: title?.trim().slice(0, 200) ?? "New Thread",
-          // userId: userId
-        },
-      }),
-    onSuccess: () => refetch(),
-  });
-
-  const { mutateAsync: update } = useMutation({
+  const { mutateAsync: upsert } = useMutation({
     mutationFn: ({
       id,
       title,
       // userId,
-    }: Pick<Thread, "id" | "userId" | "title">) =>
-      updateThread({
+    }: Pick<Thread, "id" | "title">) =>
+      upsertThread({
         data: {
           id: id,
           title: title?.trim().slice(0, 200) ?? "New Thread",
@@ -150,8 +120,9 @@ export const useMutations = () => {
 
   return {
     data,
-    insert,
-    update,
+    insert: upsert,
+    update: upsert,
+    upsert,
     remove,
   };
 };

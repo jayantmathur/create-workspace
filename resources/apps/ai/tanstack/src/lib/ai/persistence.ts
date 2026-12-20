@@ -63,7 +63,7 @@ export async function ownsThread(
     where: { id: threadId, userId: userId },
   });
 
-  return !!thread
+  return !!user
 }
 
 */

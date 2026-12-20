@@ -23,7 +23,7 @@ export function ChatSession({
   const { messages, sendMessage, error, stop, status, subagents } =
     useChatContext();
   const stops = [stop, ...subagents.flatMap((agent) => agent.stop)];
-  const { insert: createThread, update: updateThread } = useThreadMutations();
+  const { upsert: upsertThread } = useThreadMutations();
   const { current } = useSelector(store);
   const { setThread } = actions;
 
@@ -31,16 +31,18 @@ export function ChatSession({
     if (!text.trim()) return;
     const message = text.trim();
 
-    const title = message.length > 40 ? `${message.slice(0, 40)}…` : message;
-
-    if (!current || current.id === "placeholder") {
-      const newThread = await createThread({
+    if (
+      !current ||
+      current.id === "placeholder" ||
+      current.title === "New chat"
+    ) {
+      const title = message.length > 40 ? `${message.slice(0, 40)}…` : message;
+      const thread = await upsertThread({
+        id: current.id,
         title: title,
       });
 
-      setThread(newThread);
-    } else if (current.title === "New chat") {
-      updateThread({ id: current.id, title: title });
+      setThread(thread);
     }
 
     sendMessage(message, {});

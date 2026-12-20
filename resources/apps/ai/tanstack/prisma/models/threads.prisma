@@ -1,5 +1,5 @@
 model Thread {
-  id        String    @id @unique @default(nanoid())
+  id        String    @id @unique @default(uuid())
   // userId    String
   // user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   messages  Message[]

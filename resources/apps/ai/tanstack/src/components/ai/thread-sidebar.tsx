@@ -110,7 +110,10 @@ export function ThreadSidebar({ className, ...props }: ThreadSidebarProps) {
         <SidebarMenuButton asChild>
           <Button
             onPointerDown={async () => {
-              const newThread = await createThread({ title: "New chat" });
+              const newThread = await createThread({
+                id: "new-thread",
+                title: "New chat",
+              });
               setThread(newThread);
             }}
           >
