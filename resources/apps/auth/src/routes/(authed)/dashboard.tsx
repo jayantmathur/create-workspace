@@ -5,7 +5,7 @@ import { useSession, signOut, signUp } from "#/lib/auth";
 import {
   getCounter,
   useMutations as useCounterMutations,
-} from "#/lib/prisma/functions/counter";
+} from "#/lib/db/serverfns/counter";
 
 export const Route = createFileRoute("/(authed)/dashboard")({
   loader: () => getCounter({ data: "clicker" }),

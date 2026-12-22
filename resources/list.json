@@ -66,7 +66,7 @@
     "type": "app",
     "folder": "db/prisma",
     "dependencies": [
-      "@tanstack/react-query",
+      "@tanstack/react-db",
       "@prisma/client@7",
       "@prisma/adapter-pg",
       "pg"
@@ -81,31 +81,10 @@
       "db:studio": "bun prisma studio"
     },
     "extras": {
-      "dependencies": ["@prisma/adapter-mariadb", "mariadb"]
-    }
-  },
-  "db:drizzle": {
-    "type": "app",
-    "folder": "db/drizzle",
-    "dependencies": [
-      "@tanstack/react-query",
-      "drizzle-orm",
-      "postgres",
-      "dotenv"
-    ],
-    "devDependencies": ["drizzle-kit", "tsx"],
-    "scripts": {
-      "db:generate": "bun drizzle-kit generate",
-      "db:migrate": "bun drizzle-kit migrate",
-      "db:studio": "bun drizzle-kit studio"
-    },
-    "extras": {
       "dependencies": [
-        "mysql2",
-        "@azure/identity",
-        "@tanstack/react-db",
-        "@tanstack/query-db-collection",
-        "@tanstack/electric-db-collection"
+        "@tanstack/react-query",
+        "@prisma/adapter-mariadb",
+        "mariadb"
       ]
     }
   },

@@ -49,7 +49,7 @@ export const useListMutations = () => {
 
 /*
 
-Server functions/API endpoints
+Server serverfns/API endpoints
 
 */
 

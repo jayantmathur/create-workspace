@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import { useSelector } from "@tanstack/react-store";
 import { GalleryVerticalEnd, Plus, Trash2, MoreHorizontal } from "lucide-react";
 
-import { useMutations as useThreadMutations } from "#/lib/ai/functions/threads";
+import { useMutations as useThreadMutations } from "#/lib/ai/serverfns/threads";
 import { store, actions } from "#/components/ai/stream-provider";
 
 import {

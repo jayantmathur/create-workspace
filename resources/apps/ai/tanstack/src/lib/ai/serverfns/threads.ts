@@ -4,7 +4,7 @@ Reference doc for CRUD: https://www.prisma.io/docs/orm/v7/prisma-client/queries/
 
 Example use
 
-* import { useMutations as useThreadMutations } from "#/lib/ai/functions/threads";
+* import { useMutations as useThreadMutations } from "#/lib/ai/serverfns/threads";
 import { Button } from "#/components/ui/button";
 
 export function Component() {

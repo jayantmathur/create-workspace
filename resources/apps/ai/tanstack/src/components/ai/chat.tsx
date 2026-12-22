@@ -1,7 +1,7 @@
 import { useSelector } from "@tanstack/react-store";
 import type { ComponentProps } from "react";
 
-import { useMutations as useThreadMutations } from "#/lib/ai/functions/threads";
+import { useMutations as useThreadMutations } from "#/lib/ai/serverfns/threads";
 import {
   useChatContext,
   store,
