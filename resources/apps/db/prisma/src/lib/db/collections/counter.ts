@@ -1,69 +1,77 @@
-import {
-  createCollection,
-  localStorageCollectionOptions,
-} from "@tanstack/react-db";
+import { collectionOptions } from "@tanstack/react-db";
+import { QueryClient } from "@tanstack/query-core";
+import { queryCollectionOptions } from "@tanstack/query-db-collection";
 
 import type { Counter } from "#/generated/prisma/client";
 
-import {
-  getAllCounters,
-  createCounter,
-  updateCounter,
-  deleteCounter,
-} from "#/lib/db/serverfns/counter";
+import { getAll, insert, update, remove } from "#/lib/db/serverfns/counter";
 
-export const counterCollection = createCollection(
-  localStorageCollectionOptions<Counter>({
-    id: "counters",
-    storageKey: "counters",
+const COLLECTION_NAME = "counters";
+
+export const collection = collectionOptions(COLLECTION_NAME, (client) =>
+  queryCollectionOptions<{
+    id: string;
+    text: string;
+    completed: boolean;
+    createdAt: string;
+  }>({
+    id: COLLECTION_NAME,
+    queryKey: [COLLECTION_NAME],
+    queryClient: client.requireDependency<QueryClient>("queryClient"),
+    queryFn: getAll(),
     getKey: (item) => item.id,
-
-    onInsert: async ({ transaction }) => {
-      await Promise.all(
-        transaction.mutations.map((mutation) =>
-          createCounter({
-            data: {
-              id: String(mutation.modified.id),
-              name: mutation.modified.name,
-              value: mutation.modified.value,
-            },
-          }),
-        ),
-      );
+    // Handle all CRUD operations
+    onInsert: async ({ transaction, collection }) => {
+      const { modified: newItem } = transaction.mutations[0];
+      await insert();
+      await collection.utils.refetch();
     },
-
-    onUpdate: async ({ transaction }) => {
-      await Promise.all(
-        transaction.mutations.map((mutation) =>
-          updateCounter({
-            data: mutation.modified,
-          }),
-        ),
-      );
+    onUpdate: async ({ transaction, collection }) => {
+      const { original, modified } = transaction.mutations[0];
+      await fetch(`/api/counters/${original.id}`, {
+        method: "PUT",
+        body: JSON.stringify(modified),
+      });
+      await collection.utils.refetch();
     },
-
-    onDelete: async ({ transaction }) => {
-      await Promise.all(
-        transaction.mutations.map((mutation) =>
-          deleteCounter({
-            data: { id: mutation.original.id },
-          }),
-        ),
-      );
+    onDelete: async ({ transaction, collection }) => {
+      const { original } = transaction.mutations[0];
+      await fetch(`/api/counters/${original.id}`, { method: "DELETE" });
+      await collection.utils.refetch();
     },
   }),
 );
 
-export async function syncCollection() {
-  const counters = await getAllCounters();
+/*
 
-  for (const item of counters) {
-    if (counterCollection.has(item.id)) {
-      counterCollection.update(item.id, (draft) => {
-        Object.assign(draft, item);
+import { useLiveQuery } from '@tanstack/react-db'
+import { collection as COUNTERS } from "#/lib/db/collections/counters";
+import { useCollection } from "#/lib/db/hooks/use-collection;
+
+
+
+
+const countersCollection = useCollection(COUNTERS)
+
+const { data: counters } = useLiveQuery((query) =>
+    query.from({ counter: counterCollection }),
+);
+
+const counter = counters.find((item) => item.name === SAMPLE_COUNTER);
+
+function updateCounter(value: number) {
+    if (counter) {
+      counterCollection.update(counter.id, (draft) => {
+        draft.value = value;
       });
     } else {
-      counterCollection.insert(item);
+      counterCollection.insert({
+        id: crypto.randomUUID(),
+        name: SAMPLE_COUNTER,
+        value: 0,
+      });
     }
   }
-}
+
+
+*/

@@ -67,6 +67,8 @@
     "folder": "db/prisma",
     "dependencies": [
       "@tanstack/react-db",
+      "@tanstack/query-db-collection",
+      "@tanstack/query-core",
       "@prisma/client@7",
       "@prisma/adapter-pg",
       "pg"
