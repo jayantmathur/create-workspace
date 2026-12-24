@@ -15,9 +15,9 @@ const getAll = createServerFn({
 const get = createServerFn({
   method: "GET",
 })
-  .validator((name: Counter["name"]) => name)
+  .validator((data: Counter) => data)
   .handler(
-    async ({ data: name }) =>
+    async ({ data: { name } }) =>
       await prisma.counter.findUnique({
         where: { name },
       }),
@@ -26,37 +26,37 @@ const get = createServerFn({
 const insert = createServerFn({
   method: "POST",
 })
-  .validator((name?: Counter["name"]) => name)
+  .validator((data: Counter) => data)
   .handler(
-    async ({ data: name }) =>
+    async ({ data }) =>
       await prisma.counter.create({
-        data: { name: name ?? "New Counter" },
+        data: { name: data.name ?? "New Counter" },
       }),
   );
 
 const update = createServerFn({
   method: "POST",
 })
-  .validator(
-    (data: { name: Counter["name"]; value: Counter["value"] | undefined }) =>
-      data,
-  )
+  .validator((data: Counter) => data)
   .handler(
-    async ({ data: { name, value } }) =>
+    async ({ data }) =>
       await prisma.counter.update({
-        where: { name },
-        data: { value: value ?? { increment: 1 } },
+        where: { name: data.name },
+        data: {
+          value: data.value,
+          // ?? { increment: 1 }
+        },
       }),
   );
 
 const remove = createServerFn({
   method: "POST",
 })
-  .validator((name: Counter["name"]) => name)
+  .validator((data: Counter) => data)
   .handler(
-    async ({ data: name }) =>
+    async ({ data }) =>
       await prisma.counter.delete({
-        where: { name },
+        where: { name: data.name },
       }),
   );
 

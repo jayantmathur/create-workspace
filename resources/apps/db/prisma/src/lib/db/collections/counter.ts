@@ -2,41 +2,31 @@ import { collectionOptions } from "@tanstack/react-db";
 import { QueryClient } from "@tanstack/query-core";
 import { queryCollectionOptions } from "@tanstack/query-db-collection";
 
-import type { Counter } from "#/generated/prisma/client";
-
 import { getAll, insert, update, remove } from "#/lib/db/serverfns/counter";
 
 const COLLECTION_NAME = "counters";
 
 export const collection = collectionOptions(COLLECTION_NAME, (client) =>
-  queryCollectionOptions<{
-    id: string;
-    text: string;
-    completed: boolean;
-    createdAt: string;
-  }>({
+  queryCollectionOptions({
     id: COLLECTION_NAME,
     queryKey: [COLLECTION_NAME],
     queryClient: client.requireDependency<QueryClient>("queryClient"),
-    queryFn: getAll(),
+    queryFn: () => getAll(),
     getKey: (item) => item.id,
     // Handle all CRUD operations
     onInsert: async ({ transaction, collection }) => {
       const { modified: newItem } = transaction.mutations[0];
-      await insert();
+      await insert({ data: newItem });
       await collection.utils.refetch();
     },
     onUpdate: async ({ transaction, collection }) => {
       const { original, modified } = transaction.mutations[0];
-      await fetch(`/api/counters/${original.id}`, {
-        method: "PUT",
-        body: JSON.stringify(modified),
-      });
+      await update({ data: modified });
       await collection.utils.refetch();
     },
     onDelete: async ({ transaction, collection }) => {
       const { original } = transaction.mutations[0];
-      await fetch(`/api/counters/${original.id}`, { method: "DELETE" });
+      await remove({ data: original });
       await collection.utils.refetch();
     },
   }),
