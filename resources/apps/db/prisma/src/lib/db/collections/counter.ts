@@ -12,6 +12,7 @@ export const collection = collectionOptions(COLLECTION_NAME, (client) =>
     queryKey: [COLLECTION_NAME],
     queryClient: client.requireDependency<QueryClient>("queryClient"),
     queryFn: () => getAll(),
+    refetchInterval: 5_000,
     getKey: (item) => item.id,
     // Handle all CRUD operations
     onInsert: async ({ transaction, collection }) => {
