@@ -12,6 +12,6 @@ const queryClient = new QueryClient({
 });
 const dbClient = new DbClient({ queryClient });
 
-export function DbQueryProvider({ children }: { children: ReactNode }) {
+export function DbClientProvider({ children }: { children: ReactNode }) {
   return <DbProvider client={dbClient}>{children}</DbProvider>;
 }
