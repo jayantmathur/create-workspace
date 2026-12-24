@@ -21,7 +21,7 @@ export const collection = collectionOptions(COLLECTION_NAME, (client) =>
       await collection.utils.refetch();
     },
     onUpdate: async ({ transaction, collection }) => {
-      const { original, modified } = transaction.mutations[0];
+      const { modified } = transaction.mutations[0];
       await update({ data: modified });
       await collection.utils.refetch();
     },
@@ -42,7 +42,7 @@ import { useCollection } from "#/lib/db/hooks/use-collection;
 
 
 
-const countersCollection = useCollection(COUNTERS)
+const counterCollection = useCollection(COUNTERS)
 
 const { data: counters } = useLiveQuery((query) =>
     query.from({ counter: counterCollection }),

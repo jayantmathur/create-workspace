@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "#/components/ui/button";
-import { useSession, signOut, signUp } from "#/lib/auth";
+import { useSession, signOut, signUp } from "#/lib/auth/client";
 import {
   getCounter,
   useMutations as useCounterMutations,

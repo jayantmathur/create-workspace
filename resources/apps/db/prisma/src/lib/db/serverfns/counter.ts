@@ -17,9 +17,9 @@ const get = createServerFn({
 })
   .validator((data: Counter) => data)
   .handler(
-    async ({ data: { name } }) =>
+    async ({ data }) =>
       await prisma.counter.findUnique({
-        where: { name },
+        where: { name: data.name },
       }),
   );
 
